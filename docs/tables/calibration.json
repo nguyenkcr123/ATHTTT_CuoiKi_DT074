@@ -1,0 +1,208 @@
+{
+  "scope": "Post-hoc diagnostics after original test had already been opened. Calibrators fit validation only; existing gates, checkpoints and published operating thresholds unchanged. No method selected as best on test.",
+  "n_validation": 4176,
+  "n_test": 4217,
+  "methods": {
+    "raw_routing_score": {
+      "brier": 0.0018955406666046177,
+      "log_loss": 0.0536149922205241,
+      "ece10": 0.0027592992908390948,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 1863,
+          "score": 0.005025038995551723,
+          "rate": 0.0021470746108427268
+        },
+        {
+          "bin": 1,
+          "n": 22,
+          "score": 0.13859445251750221,
+          "rate": 0.0
+        },
+        {
+          "bin": 2,
+          "n": 2,
+          "score": 0.26361338545878726,
+          "rate": 0.0
+        },
+        {
+          "bin": 3,
+          "n": 5,
+          "score": 0.3517314165830612,
+          "rate": 0.0
+        },
+        {
+          "bin": 4,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 5,
+          "n": 1,
+          "score": 0.5105084776878357,
+          "rate": 0.0
+        },
+        {
+          "bin": 6,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 7,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 8,
+          "n": 3,
+          "score": 0.8806729184256659,
+          "rate": 1.0
+        },
+        {
+          "bin": 9,
+          "n": 2321,
+          "score": 0.9991077699572913,
+          "rate": 0.999138302455838
+        }
+      ]
+    },
+    "platt_validation": {
+      "brier": 0.0020531673782593573,
+      "log_loss": 0.02146994101147375,
+      "ece10": 0.0036148725461056905,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 1885,
+          "score": 0.00463816813937777,
+          "rate": 0.002122015915119363
+        },
+        {
+          "bin": 1,
+          "n": 6,
+          "score": 0.16288949810798745,
+          "rate": 0.0
+        },
+        {
+          "bin": 2,
+          "n": 2,
+          "score": 0.2361823095872067,
+          "rate": 0.0
+        },
+        {
+          "bin": 3,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 4,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 5,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 6,
+          "n": 7,
+          "score": 0.6686142276031878,
+          "rate": 1.0
+        },
+        {
+          "bin": 7,
+          "n": 13,
+          "score": 0.7524091723828443,
+          "rate": 1.0
+        },
+        {
+          "bin": 8,
+          "n": 20,
+          "score": 0.85288362094787,
+          "rate": 1.0
+        },
+        {
+          "bin": 9,
+          "n": 2284,
+          "score": 0.9993741507134566,
+          "rate": 0.999124343257443
+        }
+      ]
+    },
+    "isotonic_validation": {
+      "brier": 0.001432650847914672,
+      "log_loss": 0.010882970844393372,
+      "ece10": 0.0007441444666849693,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 1892,
+          "score": 0.0010899182561307902,
+          "rate": 0.0021141649048625794
+        },
+        {
+          "bin": 1,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 2,
+          "n": 1,
+          "score": 0.22196811833560456,
+          "rate": 0.0
+        },
+        {
+          "bin": 3,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 4,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 5,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 6,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 7,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 8,
+          "n": 0,
+          "score": null,
+          "rate": null
+        },
+        {
+          "bin": 9,
+          "n": 2324,
+          "score": 0.998718496369073,
+          "rate": 0.9991394148020654
+        }
+      ]
+    }
+  }
+}

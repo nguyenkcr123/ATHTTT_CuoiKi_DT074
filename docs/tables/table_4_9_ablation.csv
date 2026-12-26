@@ -1,0 +1,8 @@
+config_key,test_acc,test_f1,fn,juliet_f1,owasp12_f1,params
+full_v4_line_attn,0.9958,0.9961,0,0.9719,0.8963,452632
+v4_selective_cascade,0.9934,0.9939,11,,,457604
+wo_gated_mil_attention,0.9946,0.995,0,0.9641,0.8486,445970
+wo_pairwise_and_cwe_loss,0.9944,0.9948,5,0.9624,0.9011,452632
+wo_temperature_calibration,0.9952,0.9956,3,,,452632
+wo_line_hierarchy_flat_cnn,0.9928,0.9933,34,0.9557,0.5248,659425
+stage1_only_no_neural,0.9862,0.9872,39,,,4972

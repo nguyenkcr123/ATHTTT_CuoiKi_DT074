@@ -1,0 +1,8 @@
+case_name,expected_decision,decision,blockers,sast_sec,dependencies_sec,secrets_sec,sbom_sec,total_sec
+java-clean,PASS,PASS,,13.316,0.484,0.254,0.257,14.316
+python-clean,PASS,PASS,,11.207,0.256,0.247,0.245,11.957
+java-sast,FAIL,FAIL,sast,10.851,0.226,0.22,0.229,11.536
+python-sast,FAIL,FAIL,sast,11.676,0.227,0.237,0.247,12.391
+java-dependency,FAIL,FAIL,dependencies,10.853,0.255,0.32,0.268,11.7
+python-dependency,FAIL,FAIL,dependencies,11.568,0.364,0.248,0.249,12.433
+synthetic-secret,FAIL,FAIL,secrets,11.437,0.255,0.281,0.261,12.237
