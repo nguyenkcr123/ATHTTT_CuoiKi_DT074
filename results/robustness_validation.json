@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "dataset": "juliet",
+      "seed": 42,
+      "identity_checked_samples": 1316,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "juliet",
+      "seed": 123,
+      "identity_checked_samples": 854,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "juliet",
+      "seed": 2026,
+      "identity_checked_samples": 1520,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "owasp",
+      "seed": 42,
+      "identity_checked_samples": 547,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "owasp",
+      "seed": 123,
+      "identity_checked_samples": 545,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "owasp",
+      "seed": 2026,
+      "identity_checked_samples": 549,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "devign",
+      "seed": 42,
+      "identity_checked_samples": 5085,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "devign",
+      "seed": 123,
+      "identity_checked_samples": 6037,
+      "whitespace_identity": "passed"
+    },
+    {
+      "dataset": "devign",
+      "seed": 2026,
+      "identity_checked_samples": 5763,
+      "whitespace_identity": "passed"
+    }
+  ],
+  "initial_formatting_diagnostic": "Original robustness.csv formatting row applies source normalization twice and is not used in the final report."
+}

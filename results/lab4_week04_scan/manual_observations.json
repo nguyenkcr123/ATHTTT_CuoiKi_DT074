@@ -1,0 +1,10 @@
+{
+  "method": "Manual code inspection; separate from automated scan",
+  "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\CryptoUtil.java",
+  "lines": [
+    94,
+    104
+  ],
+  "issue": "DES/CBC/PKCS5Padding is used but was not flagged by the current model/rules. Intentional lab use is possible; this is not an exploit confirmation.",
+  "reference": "https://www.nist.gov/news-events/news/2005/06/nist-withdraws-outdated-data-encryption-standard"
+}

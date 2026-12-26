@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "tolerance": 1e-05,
+  "scope": "Three deterministic test samples per checkpoint; does not re-run full inference.",
+  "checks": [
+    {
+      "dataset": "juliet",
+      "seed": 42,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 2.1763846280720145e-10,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "juliet",
+      "seed": 123,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 3.930311631705763e-11,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "juliet",
+      "seed": 2026,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 1.4309931017919553e-10,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "owasp",
+      "seed": 42,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 7.25562721015649e-10,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "owasp",
+      "seed": 123,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 8.153957509193788e-10,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "owasp",
+      "seed": 2026,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 2.235803764349953e-10,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "devign",
+      "seed": 42,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 1.9006796136977755e-11,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "devign",
+      "seed": 123,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 6.836647914454375e-11,
+      "cnn_max_absolute_score_difference": 0.0
+    },
+    {
+      "dataset": "devign",
+      "seed": 2026,
+      "samples": 3,
+      "v2_max_absolute_score_difference": 4.0433545400730964e-11,
+      "cnn_max_absolute_score_difference": 0.0
+    }
+  ]
+}

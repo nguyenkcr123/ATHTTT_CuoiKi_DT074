@@ -1,0 +1,11 @@
+{
+  "file": "C:\\Users\\CongNguyen\\Downloads\\ATHTTT_CK\\dataset\\raw\\juliet_java_111\\CWE89_SQL_Injection\\CWE89_SQL_Injection__connect_tcp_01.java",
+  "input_unit": "method:bad",
+  "model": "DT074-MultiView-V2",
+  "trained_on": "juliet",
+  "seed": 42,
+  "score": 0.8263694022956976,
+  "threshold": 0.5149999999999999,
+  "predicted_vulnerable": true,
+  "interpretation": "Score is not a calibrated exploit probability. This classifier does not replace scanners or policy P2."
+}

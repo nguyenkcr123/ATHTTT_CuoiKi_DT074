@@ -1,0 +1,154 @@
+TRAIN_START juliet 42 train 3646 val 1097
+SELECTED juliet 42 word_lr C=4.0 val_f1 0.95 sec 1.2
+SELECTED juliet 42 char_svm C=4.0 val_f1 0.9431 sec 4.7
+SELECTED juliet 42 complement_nb alpha=0.1 val_f1 0.8482 sec 0.7
+SELECTED juliet 42 structural_trees depth=None val_f1 0.8166 sec 2.2
+SELECTED juliet 42 multiview_v1 C=4.0 val_f1 0.9505 sec 1.3
+SELECTED juliet 42 fused_lr C=4.0 val_f1 0.955 sec 7.0
+CNN_EPOCH 1 val_f1 0.8331
+CNN_EPOCH 2 val_f1 0.874
+CNN_EPOCH 3 val_f1 0.9021
+CNN_EPOCH 4 val_f1 0.9227
+CNN_EPOCH 5 val_f1 0.9391
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+TRAIN_COMPLETE juliet 42 test_f1 {'word_lr': 0.9009, 'char_svm': 0.8812, 'complement_nb': 0.8055, 'structural_trees': 0.712, 'multiview_v1': 0.8983, 'fused_lr': 0.9054, 'textcnn': 0.8562, 'dummy_majority': 0.0, 'multiview_v2': 0.8988}
+TRAIN_START juliet 123 train 3685 val 1520
+SELECTED juliet 123 word_lr C=4.0 val_f1 0.9528 sec 1.2
+SELECTED juliet 123 char_svm C=4.0 val_f1 0.9637 sec 5.0
+SELECTED juliet 123 complement_nb alpha=0.1 val_f1 0.8729 sec 0.6
+SELECTED juliet 123 structural_trees depth=None val_f1 0.7987 sec 2.3
+SELECTED juliet 123 multiview_v1 C=4.0 val_f1 0.9561 sec 1.3
+SELECTED juliet 123 fused_lr C=4.0 val_f1 0.9663 sec 7.2
+CNN_EPOCH 1 val_f1 0.8473
+CNN_EPOCH 2 val_f1 0.9027
+CNN_EPOCH 3 val_f1 0.9232
+CNN_EPOCH 4 val_f1 0.9367
+CNN_EPOCH 5 val_f1 0.9518
+TRAIN_COMPLETE juliet 123 test_f1 {'word_lr': 0.9215, 'char_svm': 0.929, 'complement_nb': 0.7864, 'structural_trees': 0.769, 'multiview_v1': 0.9099, 'fused_lr': 0.9065, 'textcnn': 0.8451, 'dummy_majority': 0.0, 'multiview_v2': 0.9065}
+TRAIN_START juliet 2026 train 3375 val 1164
+SELECTED juliet 2026 word_lr C=4.0 val_f1 0.9341 sec 1.1
+SELECTED juliet 2026 char_svm C=1.0 val_f1 0.9498 sec 4.8
+SELECTED juliet 2026 complement_nb alpha=0.1 val_f1 0.8607 sec 0.6
+SELECTED juliet 2026 structural_trees depth=None val_f1 0.8073 sec 2.1
+SELECTED juliet 2026 multiview_v1 C=4.0 val_f1 0.9315 sec 1.3
+SELECTED juliet 2026 fused_lr C=4.0 val_f1 0.9496 sec 6.3
+CNN_EPOCH 1 val_f1 0.8327
+CNN_EPOCH 2 val_f1 0.8814
+CNN_EPOCH 3 val_f1 0.9254
+CNN_EPOCH 4 val_f1 0.9315
+CNN_EPOCH 5 val_f1 0.9343
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\CongNguyen\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\metrics\_classification.py:2801: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+TRAIN_COMPLETE juliet 2026 test_f1 {'word_lr': 0.8739, 'char_svm': 0.8894, 'complement_nb': 0.8316, 'structural_trees': 0.7667, 'multiview_v1': 0.8789, 'fused_lr': 0.8881, 'textcnn': 0.8952, 'dummy_majority': 0.0, 'multiview_v2': 0.9024}
+TRAIN_START owasp 42 train 1641 val 548
+SELECTED owasp 42 word_lr C=4.0 val_f1 0.9423 sec 1.0
+SELECTED owasp 42 char_svm C=4.0 val_f1 0.9768 sec 5.9
+SELECTED owasp 42 complement_nb alpha=0.1 val_f1 0.7753 sec 0.6
+SELECTED owasp 42 structural_trees depth=8 val_f1 0.8012 sec 2.1
+SELECTED owasp 42 multiview_v1 C=4.0 val_f1 0.9745 sec 1.2
+SELECTED owasp 42 fused_lr C=4.0 val_f1 0.9837 sec 5.5
+CNN_EPOCH 1 val_f1 0.7164
+CNN_EPOCH 2 val_f1 0.7511
+CNN_EPOCH 3 val_f1 0.7792
+CNN_EPOCH 4 val_f1 0.8057
+CNN_EPOCH 5 val_f1 0.832
+TRAIN_COMPLETE owasp 42 test_f1 {'word_lr': 0.9416, 'char_svm': 0.9716, 'complement_nb': 0.7644, 'structural_trees': 0.7817, 'multiview_v1': 0.9709, 'fused_lr': 0.9782, 'textcnn': 0.8152, 'dummy_majority': 0.6723, 'multiview_v2': 0.9728}
+TRAIN_START owasp 123 train 1644 val 547
+SELECTED owasp 123 word_lr C=4.0 val_f1 0.941 sec 1.0
+SELECTED owasp 123 char_svm C=4.0 val_f1 0.976 sec 6.0
+SELECTED owasp 123 complement_nb alpha=0.1 val_f1 0.7875 sec 0.6
+SELECTED owasp 123 structural_trees depth=None val_f1 0.7949 sec 2.1
+SELECTED owasp 123 multiview_v1 C=4.0 val_f1 0.9716 sec 1.1
+SELECTED owasp 123 fused_lr C=4.0 val_f1 0.9753 sec 5.6
+CNN_EPOCH 1 val_f1 0.7069
+CNN_EPOCH 2 val_f1 0.7455
+CNN_EPOCH 3 val_f1 0.7848
+CNN_EPOCH 4 val_f1 0.8084
+CNN_EPOCH 5 val_f1 0.8153
+TRAIN_COMPLETE owasp 123 test_f1 {'word_lr': 0.9446, 'char_svm': 0.9676, 'complement_nb': 0.8152, 'structural_trees': 0.7852, 'multiview_v1': 0.9724, 'fused_lr': 0.9761, 'textcnn': 0.804, 'dummy_majority': 0.6691, 'multiview_v2': 0.9797}
+TRAIN_START owasp 2026 train 1641 val 546
+SELECTED owasp 2026 word_lr C=4.0 val_f1 0.9554 sec 0.4
+SELECTED owasp 2026 char_svm C=4.0 val_f1 0.9909 sec 4.2
+SELECTED owasp 2026 complement_nb alpha=0.1 val_f1 0.7629 sec 0.5
+SELECTED owasp 2026 structural_trees depth=16 val_f1 0.7725 sec 1.6
+SELECTED owasp 2026 multiview_v1 C=4.0 val_f1 0.9707 sec 0.9
+SELECTED owasp 2026 fused_lr C=4.0 val_f1 0.982 sec 5.3
+CNN_EPOCH 1 val_f1 0.691
+CNN_EPOCH 2 val_f1 0.7188
+CNN_EPOCH 3 val_f1 0.7579
+CNN_EPOCH 4 val_f1 0.7901
+CNN_EPOCH 5 val_f1 0.7973
+TRAIN_COMPLETE owasp 2026 test_f1 {'word_lr': 0.9506, 'char_svm': 0.9892, 'complement_nb': 0.8133, 'structural_trees': 0.7899, 'multiview_v1': 0.98, 'fused_lr': 0.9767, 'textcnn': 0.8014, 'dummy_majority': 0.6723, 'multiview_v2': 0.9858}
+TRAIN_START devign 42 train 16295 val 5746
+SELECTED devign 42 word_lr C=4.0 val_f1 0.6215 sec 3.4
+SELECTED devign 42 char_svm C=0.25 val_f1 0.6209 sec 24.7
+SELECTED devign 42 complement_nb alpha=5.0 val_f1 0.6192 sec 0.7
+SELECTED devign 42 structural_trees depth=8 val_f1 0.6192 sec 2.7
+SELECTED devign 42 multiview_v1 C=4.0 val_f1 0.6217 sec 4.7
+SELECTED devign 42 fused_lr C=1.0 val_f1 0.6212 sec 36.6
+CNN_EPOCH 1 val_f1 0.6212
+CNN_EPOCH 2 val_f1 0.6199
+CNN_EPOCH 3 val_f1 0.6199
+CNN_EPOCH 4 val_f1 0.6198
+CNN_EPOCH 5 val_f1 0.6199
+TRAIN_COMPLETE devign 42 test_f1 {'word_lr': 0.6226, 'char_svm': 0.6219, 'complement_nb': 0.6191, 'structural_trees': 0.6199, 'multiview_v1': 0.6224, 'fused_lr': 0.6225, 'textcnn': 0.6201, 'dummy_majority': 0.0, 'multiview_v2': 0.6209}
+TRAIN_START devign 123 train 15896 val 5193
+SELECTED devign 123 word_lr C=1.0 val_f1 0.6752 sec 3.7
+SELECTED devign 123 char_svm C=0.25 val_f1 0.6727 sec 27.7
+SELECTED devign 123 complement_nb alpha=5.0 val_f1 0.6708 sec 0.9
+SELECTED devign 123 structural_trees depth=8 val_f1 0.671 sec 3.7
+SELECTED devign 123 multiview_v1 C=1.0 val_f1 0.675 sec 4.7
+SELECTED devign 123 fused_lr C=1.0 val_f1 0.6742 sec 35.9
+CNN_EPOCH 1 val_f1 0.6712
+CNN_EPOCH 2 val_f1 0.6713
+CNN_EPOCH 3 val_f1 0.6728
+CNN_EPOCH 4 val_f1 0.6733
+CNN_EPOCH 5 val_f1 0.673
+TRAIN_COMPLETE devign 123 test_f1 {'word_lr': 0.616, 'char_svm': 0.6146, 'complement_nb': 0.6126, 'structural_trees': 0.6115, 'multiview_v1': 0.6165, 'fused_lr': 0.6144, 'textcnn': 0.6107, 'dummy_majority': 0.0, 'multiview_v2': 0.612}
+TRAIN_START devign 2026 train 16399 val 4964
+SELECTED devign 2026 word_lr C=1.0 val_f1 0.6544 sec 3.5
+SELECTED devign 2026 char_svm C=4.0 val_f1 0.6549 sec 27.1
+SELECTED devign 2026 complement_nb alpha=5.0 val_f1 0.6534 sec 0.8
+SELECTED devign 2026 structural_trees depth=8 val_f1 0.6543 sec 4.0
+SELECTED devign 2026 multiview_v1 C=0.25 val_f1 0.6546 sec 5.9
+SELECTED devign 2026 fused_lr C=0.25 val_f1 0.6542 sec 43.8
+CNN_EPOCH 1 val_f1 0.6542
+CNN_EPOCH 2 val_f1 0.6542
+CNN_EPOCH 3 val_f1 0.654
+CNN_EPOCH 4 val_f1 0.6542
+CNN_EPOCH 5 val_f1 0.654
+TRAIN_COMPLETE devign 2026 test_f1 {'word_lr': 0.606, 'char_svm': 0.6032, 'complement_nb': 0.6053, 'structural_trees': 0.6046, 'multiview_v1': 0.604, 'fused_lr': 0.606, 'textcnn': 0.6048, 'dummy_majority': 0.0, 'multiview_v2': 0.6051}
+CROSS juliet to owasp 2026 F1 0.5469
+CROSS juliet to devign 2026 F1 0.3686
+CROSS owasp to juliet 2026 F1 0.5649
+CROSS owasp to devign 2026 F1 0.5843
+CROSS devign to juliet 2026 F1 0.6032
+CROSS devign to owasp 2026 F1 0.6723
+EXPERIMENTS_COMPLETE

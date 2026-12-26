@@ -1,0 +1,10 @@
+{
+  "f1_difference": 0.0019411093710728355,
+  "group_bootstrap_ci95_low": -0.0008821201881867301,
+  "group_bootstrap_ci95_high": 0.004598873142336775,
+  "bootstrap_replicates": 400,
+  "mcnemar_exact_p": 0.08932073673118937,
+  "mcnemar_caveat": "Sample-level McNemar assumes independent examples; grouped bootstrap is the primary uncertainty estimate.",
+  "baseline": "char_svm",
+  "baseline_selection": "highest validation F1 among executed baselines"
+}

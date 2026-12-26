@@ -1,0 +1,1020 @@
+{
+  "created_utc": "2026-12-02T10:15:46.641013+00:00",
+  "source_folder": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04",
+  "total_files": 18,
+  "counts": {
+    "no_finding": 9,
+    "unlocated_alert": 9
+  },
+  "scope": "Same frozen models, rules and aggregation as the web. No ground-truth labels; no accuracy claim. Java source is not executed or modified.",
+  "files": [
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\CryptoUtil.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": true,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.1481415216078975,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.43489070740492514,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 4.933551788136962e-06,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 4.933551788136962e-06,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "CryptoUtil.java",
+      "input_sha256": "485bbc2a8bad7dd45292fcf471327bd039bb07d7935e7af2467faaf7ce1bc05a"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\DbConfig.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": true,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.5000820729170369,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.1986444268205707,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.34155961871147156,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.34155961871147156,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "DbConfig.java",
+      "input_sha256": "73645d019222845a5d49830a51a77e76965632ff947093f9c33fa5b89ced79f0"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\FileTextIO.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.8899095543568629,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.9003936355738519,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.8532269597053528,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 1.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "FileTextIO.java",
+      "input_sha256": "1660e757605d3e6e7f225a28f7a78f55f669fc7329a57bb0ac29cdd30fd3c68b"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_Alice.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": true,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.06027600415384513,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.12437674682269283,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.8721906940142313,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.8721906940142313,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_Alice.java",
+      "input_sha256": "021573f5e7e796bf54715e231cc30645c9de954921b07ebd7c29d0c37f9948f8"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_Bob.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": true,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.14519279354845185,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.16360333231081353,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.9994222521781921,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.9994222521781921,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_Bob.java",
+      "input_sha256": "e1ede2ead4c7d0edeb5ecd85058d7f65b57d34b8ff5f8076f48d613506d88e39"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_DESCS.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": true,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.18306158810297926,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.37950191853234533,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.989426871140798,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.989426871140798,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_DESCS.java",
+      "input_sha256": "1cd803af25a65fe04eb2eb3c09c4afd92aa388393d44548690e48b168882e5c8"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_KetNoiSQL.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.012497309972372894,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.18276580809117293,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.4432316521803538,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_KetNoiSQL.java",
+      "input_sha256": "fbf1f7d4b19ce4853768dbd25f213ce9af1f18a21b35707949cbca05d81a9dfc"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_LichSu.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.7465507575600633,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.4178962430637339,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.6582107345263163,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 1.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_LichSu.java",
+      "input_sha256": "59954ac290ce9b257de5525614c670973ea4ee415bdcda7079191066af7735e5"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_Menu.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.00026058328738448334,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.028651142628534642,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.6275691787401835,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_Menu.java",
+      "input_sha256": "db19f76c8d2b6902edd28c85933dbdaf96715dc904564d1c2899604ef0174e8c"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_socket_Client.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.017890266875854002,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.2474489776176567,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.6853786185383797,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_socket_Client.java",
+      "input_sha256": "4c9f6aa2a41f42955960138100b79a7cda358265573098f6d1c9850563f2d65c"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\frm_socket_Server.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.013194734227524227,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.10908979035362452,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.527059885362784,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "frm_socket_Server.java",
+      "input_sha256": "3c43c37fef21a74ee8c83c108531589cb73e43f616ab5a520d920fd8f6adb4a9"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\HistoryDao.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": true,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.2126721765339408,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.223554206519588,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.5548489888509115,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.5548489888509115,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "HistoryDao.java",
+      "input_sha256": "c44f3646313ea79302f40f0c92d0ce2e91b09ede968fdfda4f1a58ba6d090920"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\LabUi.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.006178531450969633,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.18495545535187083,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.33573153036801767,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "LabUi.java",
+      "input_sha256": "3737d2dd77eb3f0106b0c0ca4d0d77ff813ca54f6c5c4c953c3624da660dc5c5"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\LocalExchange.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.8232349248336495,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.5927908117835746,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.8647783398628235,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 1.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "LocalExchange.java",
+      "input_sha256": "a0029a78ba2350422871da9d886e4ff56a2476498d68c3e40119061876698ccb"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\ServerWorker.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.005224859025533073,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.20072822000457669,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.24414879502728581,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "ServerWorker.java",
+      "input_sha256": "1dcecc3481910caae76e45afffdcf1c59a5f6ba7295f7f04c5fd86ebd6b82e0e"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\socket_Client.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.004315671198004864,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.04438579697096229,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.03784661367535591,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "no_finding",
+        "title": "Chưa phát hiện dấu hiệu lỗ hổng",
+        "detail": "Kết quả trong phạm vi mô hình và quy tắc hiện có.",
+        "lines": [],
+        "classifier_predicted_vulnerable": false,
+        "localization_status": "complete"
+      },
+      "relative_path": "socket_Client.java",
+      "input_sha256": "942e8951bcec58657b977f7c8e9334235e57ffd18def93c4042ae0373ed97733"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\socket_Server.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": true,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.4249923659231251,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.22644497161041977,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.580322357515494,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 0.580322357515494,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "socket_Server.java",
+      "input_sha256": "25d1531a2738513590435a8d7994c2efdf1a06bde530409bd27faf6c4a788f65"
+    },
+    {
+      "file": "C:\\Users\\CongNguyen\\Downloads\\LAB_AT_BMHTTT\\MA_HOA\\LAB4\\LAB4_DHSocket\\src\\main\\java\\week_04\\SocketProtocol.java",
+      "configuration": "Frozen three-seed ensembles; same training split",
+      "selective_used_cnn": false,
+      "results": [
+        {
+          "model": "TF-IDF + Logistic Regression",
+          "key": "token_lr",
+          "score": 0.6053113058049019,
+          "threshold": 0.5149999999999999,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "Character TF-IDF + Linear SVM",
+          "key": "character_svm",
+          "score": 0.6067416856651238,
+          "threshold": 0.48499999999999993,
+          "predicted_vulnerable": true
+        },
+        {
+          "model": "TextCNN (adapted baseline)",
+          "key": "textcnn_paper_adaptation",
+          "score": 0.32569019061823684,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": false
+        },
+        {
+          "model": "DT074-SelectiveCNN (proposed)",
+          "key": "selective",
+          "score": 1.0,
+          "threshold": 0.49999999999999994,
+          "predicted_vulnerable": true
+        }
+      ],
+      "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+      "localization": {
+        "engine": "Semgrep Community Edition",
+        "version": "1.181.0",
+        "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+        "status": "complete",
+        "findings": [],
+        "total_findings": 0,
+        "errors": [],
+        "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+      },
+      "analysis": {
+        "state": "unlocated_alert",
+        "title": "Mô hình cảnh báo có khả năng chứa lỗ hổng",
+        "detail": "Chưa xác định được dòng cụ thể; cần kiểm tra thêm.",
+        "lines": [],
+        "classifier_predicted_vulnerable": true,
+        "localization_status": "complete"
+      },
+      "relative_path": "SocketProtocol.java",
+      "input_sha256": "633d3bf0d9b680c8af3d94a8eff21fedb474f412866acc2a84d295572fb8502a"
+    }
+  ]
+}

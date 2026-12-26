@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "within_dataset_metric_rows": 81,
+  "constant_positive_sanity_rows": 9,
+  "total_with_sanity": 90,
+  "cross_dataset_runs": 18,
+  "operating_point_rows": 27,
+  "checks": [
+    {
+      "dataset": "juliet",
+      "seed": 42,
+      "models": 9,
+      "test_samples": 1316,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "juliet",
+      "seed": 123,
+      "models": 9,
+      "test_samples": 854,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "juliet",
+      "seed": 2026,
+      "models": 9,
+      "test_samples": 1520,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "owasp",
+      "seed": 42,
+      "models": 9,
+      "test_samples": 547,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "owasp",
+      "seed": 123,
+      "models": 9,
+      "test_samples": 545,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "owasp",
+      "seed": 2026,
+      "models": 9,
+      "test_samples": 549,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "devign",
+      "seed": 42,
+      "models": 9,
+      "test_samples": 5085,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "devign",
+      "seed": 123,
+      "models": 9,
+      "test_samples": 6037,
+      "metric_recomputation": "passed"
+    },
+    {
+      "dataset": "devign",
+      "seed": 2026,
+      "models": 9,
+      "test_samples": 5763,
+      "metric_recomputation": "passed"
+    }
+  ],
+  "training_source_hashes_unchanged": {
+    "src\\evaluation.py": true,
+    "src\\models.py": true,
+    "src\\preprocessing.py": true,
+    "src\\__init__.py": true,
+    "scripts\\prepare_data.py": true,
+    "scripts\\run_experiments.py": true
+  },
+  "scope": "Recomputed saved predictions, output completeness, frozen thresholds and source hashes. Does not independently certify dataset labels or absence of every near-duplicate."
+}

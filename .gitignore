@@ -1,0 +1,29 @@
+# Python cache & virtual environments
+__pycache__/
+*.pyc
+.venv/
+
+# Temporary / local scan outputs & Word lock files
+~$*
+data/raw/*.part
+/results/security_gate/
+
+# Internal editor hooks & local study/report working folders (kept locally, not pushed to GitHub)
+.github/modernize/
+BAO_CAO_CUOI_KY/
+TONG_HOP_DU_AN_DT074.md
+160_De_tai_Bai_tap_lon_An_toan_Bao_mat_HTTT_2026_2027.xlsx
+scripts/academic_evidence.py
+scripts/academic_supplement.py
+
+# Large raw archives & intermediate training corpora (>30MB-310MB, reproducible via scripts/prepare_data.py)
+data/raw/*.zip
+data/raw/*.parquet
+data/processed/devign.jsonl
+experiments/v3_ast/data/development_features.joblib
+experiments/v3_ast/data/samples.jsonl
+experiments/v3_ast/data/train.jsonl
+experiments/v3_ast/data/validation.jsonl
+experiments/v3_ast/data/test.jsonl
+experiments/v3_ast/data/owasp_1_1final.zip
+experiments/v4_multidomain/data/train.jsonl

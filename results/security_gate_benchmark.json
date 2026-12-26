@@ -1,0 +1,233 @@
+{
+  "created_utc": "2026-12-03T12:44:24.320890+00:00",
+  "platform": "Windows",
+  "python": "3.13.9",
+  "trivy": {
+    "Version": "0.77.0",
+    "VulnerabilityDB": {
+      "Version": 2,
+      "NextUpdate": "2026-10-16T13:13:18.204005123Z",
+      "UpdatedAt": "2026-10-15T13:13:18.204005334Z",
+      "DownloadedAt": "2026-10-15T17:15:49.2254935Z"
+    }
+  },
+  "skip_db_update": true,
+  "expected_findings": 5,
+  "detected_findings": 5,
+  "detection_coverage": 1.0,
+  "expected_pass_cases": 2,
+  "false_blocks": 0,
+  "false_block_rate": 0.0,
+  "errors": 0,
+  "median_gate_seconds": 12.237,
+  "min_gate_seconds": 11.536,
+  "max_gate_seconds": 14.316,
+  "passed": true,
+  "cases": [
+    {
+      "name": "java-clean",
+      "expected_decision": "PASS",
+      "expected_finding": null,
+      "expected_sbom_component": "pkg:maven/org.apache.commons/commons-lang3@3.20.0",
+      "decision": "PASS",
+      "blockers": [],
+      "finding_detected": null,
+      "sbom_component_found": true,
+      "secret_redacted": true,
+      "sbom_status": "ok",
+      "duration_seconds": 14.316,
+      "stage_seconds": {
+        "sast": 13.316,
+        "dependencies": 0.484,
+        "secrets": 0.254,
+        "sbom": 0.257
+      },
+      "scanner_versions": {
+        "sast": "1.181.0",
+        "dependencies": "0.77.0",
+        "secrets": "0.77.0"
+      },
+      "passed": true
+    },
+    {
+      "name": "python-clean",
+      "expected_decision": "PASS",
+      "expected_finding": null,
+      "expected_sbom_component": "pkg:pypi/idna@3.11",
+      "decision": "PASS",
+      "blockers": [],
+      "finding_detected": null,
+      "sbom_component_found": true,
+      "secret_redacted": true,
+      "sbom_status": "ok",
+      "duration_seconds": 11.957,
+      "stage_seconds": {
+        "sast": 11.207,
+        "dependencies": 0.256,
+        "secrets": 0.247,
+        "sbom": 0.245
+      },
+      "scanner_versions": {
+        "sast": "1.181.0",
+        "dependencies": "0.77.0",
+        "secrets": "0.77.0"
+      },
+      "passed": true
+    },
+    {
+      "name": "java-sast",
+      "expected_decision": "FAIL",
+      "expected_finding": [
+        "sast",
+        "dt074.java.weak-hash",
+        "Demo.java"
+      ],
+      "expected_sbom_component": null,
+      "decision": "FAIL",
+      "blockers": [
+        "sast"
+      ],
+      "finding_detected": true,
+      "sbom_component_found": true,
+      "secret_redacted": true,
+      "sbom_status": "ok",
+      "duration_seconds": 11.536,
+      "stage_seconds": {
+        "sast": 10.851,
+        "dependencies": 0.226,
+        "secrets": 0.22,
+        "sbom": 0.229
+      },
+      "scanner_versions": {
+        "sast": "1.181.0",
+        "dependencies": "0.77.0",
+        "secrets": "0.77.0"
+      },
+      "passed": true
+    },
+    {
+      "name": "python-sast",
+      "expected_decision": "FAIL",
+      "expected_finding": [
+        "sast",
+        "dt074.python.weak-hash",
+        "app.py"
+      ],
+      "expected_sbom_component": null,
+      "decision": "FAIL",
+      "blockers": [
+        "sast"
+      ],
+      "finding_detected": true,
+      "sbom_component_found": true,
+      "secret_redacted": true,
+      "sbom_status": "ok",
+      "duration_seconds": 12.391,
+      "stage_seconds": {
+        "sast": 11.676,
+        "dependencies": 0.227,
+        "secrets": 0.237,
+        "sbom": 0.247
+      },
+      "scanner_versions": {
+        "sast": "1.181.0",
+        "dependencies": "0.77.0",
+        "secrets": "0.77.0"
+      },
+      "passed": true
+    },
+    {
+      "name": "java-dependency",
+      "expected_decision": "FAIL",
+      "expected_finding": [
+        "dependencies",
+        "CVE-2021-44228",
+        "pom.xml"
+      ],
+      "expected_sbom_component": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+      "decision": "FAIL",
+      "blockers": [
+        "dependencies"
+      ],
+      "finding_detected": true,
+      "sbom_component_found": true,
+      "secret_redacted": true,
+      "sbom_status": "ok",
+      "duration_seconds": 11.7,
+      "stage_seconds": {
+        "sast": 10.853,
+        "dependencies": 0.255,
+        "secrets": 0.32,
+        "sbom": 0.268
+      },
+      "scanner_versions": {
+        "sast": "1.181.0",
+        "dependencies": "0.77.0",
+        "secrets": "0.77.0"
+      },
+      "passed": true
+    },
+    {
+      "name": "python-dependency",
+      "expected_decision": "FAIL",
+      "expected_finding": [
+        "dependencies",
+        "CVE-2019-14234",
+        "requirements.txt"
+      ],
+      "expected_sbom_component": "pkg:pypi/django@2.2.0",
+      "decision": "FAIL",
+      "blockers": [
+        "dependencies"
+      ],
+      "finding_detected": true,
+      "sbom_component_found": true,
+      "secret_redacted": true,
+      "sbom_status": "ok",
+      "duration_seconds": 12.433,
+      "stage_seconds": {
+        "sast": 11.568,
+        "dependencies": 0.364,
+        "secrets": 0.248,
+        "sbom": 0.249
+      },
+      "scanner_versions": {
+        "sast": "1.181.0",
+        "dependencies": "0.77.0",
+        "secrets": "0.77.0"
+      },
+      "passed": true
+    },
+    {
+      "name": "synthetic-secret",
+      "expected_decision": "FAIL",
+      "expected_finding": [
+        "secrets",
+        "github-pat",
+        "settings.env"
+      ],
+      "expected_sbom_component": null,
+      "decision": "FAIL",
+      "blockers": [
+        "secrets"
+      ],
+      "finding_detected": true,
+      "sbom_component_found": true,
+      "secret_redacted": true,
+      "sbom_status": "ok",
+      "duration_seconds": 12.237,
+      "stage_seconds": {
+        "sast": 11.437,
+        "dependencies": 0.255,
+        "secrets": 0.281,
+        "sbom": 0.261
+      },
+      "scanner_versions": {
+        "sast": "1.181.0",
+        "dependencies": "0.77.0",
+        "secrets": "0.77.0"
+      },
+      "passed": true
+    }
+  ]
+}

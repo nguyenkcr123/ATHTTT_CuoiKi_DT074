@@ -1,0 +1,27 @@
+{
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "sklearn": "1.7.2",
+  "torch": "2.9.1+cpu",
+  "cpu_count": 12,
+  "cuda": false,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "datasets": [
+    "juliet",
+    "owasp",
+    "devign"
+  ],
+  "epochs": 5,
+  "source_sha256": {
+    "src\\evaluation.py": "97cf33c843401190d6347b1d411e80ba53a1edbdcfa9db88ebc51546d7bf3b93",
+    "src\\models.py": "85a8efae39adf0219e19de4cec9218cb99df7b01175e06229eb7b2748517039f",
+    "src\\preprocessing.py": "4dbfc19d53190dd0d303ee4f58b98e825e1ec689decf3caea38ba471dde94861",
+    "src\\__init__.py": "ee942958572c9c2cae50c9a95ef985e4fdd9e2018042b10b447c51638d8a5a3a",
+    "scripts\\prepare_data.py": "7d999c5316bca4df5f14120f39d246023af6f4ebeaed594d5c39ffeeccc8bf92",
+    "scripts\\run_experiments.py": "a1ab0e05746d10c392f5945bd131be257340ef585b74c8ba475b3d20b7365c2f"
+  }
+}

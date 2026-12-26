@@ -1,0 +1,345 @@
+{
+  "created_utc": "2026-12-02T07:17:36.273459+00:00",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "sources": [
+    {
+      "url": "https://codeload.github.com/OWASP-Benchmark/BenchmarkJava/zip/cf1a3e951c25e07dee587d5d6f5474f22f81928c",
+      "file": "data\\raw\\owasp_java.zip",
+      "bytes": 17828426,
+      "sha256": "5135249c1f84a01b736395c8de0befaf9f9ef540f899ec459dadba626bfc97a6"
+    },
+    {
+      "url": "https://huggingface.co/datasets/google/code_x_glue_cc_defect_detection/resolve/69bd48c03223c2104342acd9a807caf61ac3efb8/data/train-00000-of-00001.parquet",
+      "file": "data\\raw\\devign_train.parquet",
+      "bytes": 17847670,
+      "sha256": "e319c83e2e816a10aeeebe78668aa95b757b04e555700bf5f826766b0e80bb06"
+    },
+    {
+      "url": "https://samate.nist.gov/SARD/downloads/test-suites/2017-10-01-juliet-test-suite-for-java-v1-3.zip",
+      "file": "data\\raw\\juliet_java_1_3.zip",
+      "bytes": 76798417,
+      "sha256": "d985f4177c2bcd7b03455a05c1c8f2e755f55c9eb250accd052f05f877347e60"
+    },
+    {
+      "url": "https://huggingface.co/datasets/google/code_x_glue_cc_defect_detection/resolve/69bd48c03223c2104342acd9a807caf61ac3efb8/data/validation-00000-of-00001.parquet",
+      "file": "data\\raw\\devign_validation.parquet",
+      "bytes": 2214315,
+      "sha256": "a17a76ed040d7f8657d1ff741f967b44704c008101ac958e2990ad468203cfa4"
+    },
+    {
+      "url": "https://huggingface.co/datasets/google/code_x_glue_cc_defect_detection/resolve/69bd48c03223c2104342acd9a807caf61ac3efb8/data/test-00000-of-00001.parquet",
+      "file": "data\\raw\\devign_test.parquet",
+      "bytes": 2227970,
+      "sha256": "259c944eb4f8689e83895de476a00fe4cadf4839636769e725d3744fc36cfcd5"
+    }
+  ],
+  "datasets": {
+    "juliet": {
+      "raw_samples": 9405,
+      "samples": 6059,
+      "class_counts": {
+        "0": 3565,
+        "1": 2494
+      },
+      "groups": 247,
+      "conflicting_hashes_removed": 26,
+      "duplicate_or_conflicting_rows_removed": 3346,
+      "cwe_counts": {
+        "369": 430,
+        "379": 8,
+        "477": 32,
+        "134": 154,
+        "690": 82,
+        "400": 345,
+        "89": 470,
+        "23": 46,
+        "83": 32,
+        "191": 836,
+        "563": 114,
+        "113": 303,
+        "129": 486,
+        "614": 8,
+        "190": 1045,
+        "114": 8,
+        "226": 8,
+        "643": 106,
+        "789": 164,
+        "681": 24,
+        "197": 114,
+        "535": 8,
+        "336": 8,
+        "835": 13,
+        "36": 46,
+        "319": 100,
+        "328": 14,
+        "15": 46,
+        "470": 46,
+        "533": 8,
+        "601": 32,
+        "80": 64,
+        "511": 24,
+        "570": 31,
+        "506": 21,
+        "482": 8,
+        "760": 8,
+        "546": 2,
+        "476": 76,
+        "404": 8,
+        "81": 32,
+        "193": 24,
+        "586": 8,
+        "571": 26,
+        "478": 8,
+        "382": 11,
+        "526": 16,
+        "209": 16,
+        "327": 6,
+        "395": 8,
+        "259": 24,
+        "606": 106,
+        "396": 11,
+        "549": 8,
+        "315": 13,
+        "78": 46,
+        "398": 8,
+        "510": 16,
+        "539": 8,
+        "483": 10,
+        "90": 46,
+        "615": 8,
+        "390": 16,
+        "598": 3,
+        "698": 8,
+        "605": 2,
+        "459": 16,
+        "600": 2,
+        "617": 16,
+        "253": 8,
+        "378": 8,
+        "338": 11,
+        "486": 8,
+        "759": 8,
+        "321": 8,
+        "772": 4,
+        "256": 12,
+        "584": 8,
+        "775": 4,
+        "523": 8,
+        "397": 6,
+        "566": 8,
+        "484": 8,
+        "325": 16,
+        "252": 8,
+        "534": 8,
+        "248": 2,
+        "329": 8,
+        "481": 8
+      },
+      "processed_sha256": "907000ac5cc77877228b9f4e457c6ab9556d7c49334081fd47a017bdb34924de",
+      "splits": {
+        "42": {
+          "train": {
+            "n": 3646,
+            "positive": 1495,
+            "groups": 145
+          },
+          "validation": {
+            "n": 1097,
+            "positive": 422,
+            "groups": 47
+          },
+          "test": {
+            "n": 1316,
+            "positive": 577,
+            "groups": 55
+          }
+        },
+        "123": {
+          "train": {
+            "n": 3685,
+            "positive": 1458,
+            "groups": 154
+          },
+          "validation": {
+            "n": 1520,
+            "positive": 713,
+            "groups": 51
+          },
+          "test": {
+            "n": 854,
+            "positive": 323,
+            "groups": 42
+          }
+        },
+        "2026": {
+          "train": {
+            "n": 3375,
+            "positive": 1320,
+            "groups": 143
+          },
+          "validation": {
+            "n": 1164,
+            "positive": 516,
+            "groups": 51
+          },
+          "test": {
+            "n": 1520,
+            "positive": 658,
+            "groups": 53
+          }
+        }
+      }
+    },
+    "owasp": {
+      "raw_samples": 2740,
+      "samples": 2736,
+      "class_counts": {
+        "1": 1415,
+        "0": 1321
+      },
+      "groups": 2718,
+      "conflicting_hashes_removed": 0,
+      "duplicate_or_conflicting_rows_removed": 4,
+      "cwe_counts": {
+        "79": 454,
+        "22": 268,
+        "89": 504,
+        "614": 67,
+        "78": 251,
+        "327": 246,
+        "328": 236,
+        "330": 490,
+        "501": 126,
+        "643": 35,
+        "90": 59
+      },
+      "processed_sha256": "e0950f003a4309f0770fff0c41442702e67bf7ab81107b3f3575bc9cf809aa6a",
+      "splits": {
+        "42": {
+          "train": {
+            "n": 1641,
+            "positive": 861,
+            "groups": 1630
+          },
+          "validation": {
+            "n": 548,
+            "positive": 277,
+            "groups": 544
+          },
+          "test": {
+            "n": 547,
+            "positive": 277,
+            "groups": 544
+          }
+        },
+        "123": {
+          "train": {
+            "n": 1644,
+            "positive": 855,
+            "groups": 1631
+          },
+          "validation": {
+            "n": 547,
+            "positive": 286,
+            "groups": 544
+          },
+          "test": {
+            "n": 545,
+            "positive": 274,
+            "groups": 543
+          }
+        },
+        "2026": {
+          "train": {
+            "n": 1641,
+            "positive": 860,
+            "groups": 1631
+          },
+          "validation": {
+            "n": 546,
+            "positive": 277,
+            "groups": 544
+          },
+          "test": {
+            "n": 549,
+            "positive": 278,
+            "groups": 543
+          }
+        }
+      }
+    },
+    "devign": {
+      "raw_samples": 27318,
+      "samples": 27126,
+      "class_counts": {
+        "1": 12361,
+        "0": 14765
+      },
+      "groups": 12230,
+      "conflicting_hashes_removed": 92,
+      "duplicate_or_conflicting_rows_removed": 192,
+      "cwe_counts": {
+        "unknown": 27126
+      },
+      "processed_sha256": "b814e98064f9de86b0781766319886c70fcca3085bdd74b59386181bad267449",
+      "splits": {
+        "42": {
+          "train": {
+            "n": 16295,
+            "positive": 7499,
+            "groups": 7359
+          },
+          "validation": {
+            "n": 5746,
+            "positive": 2577,
+            "groups": 2437
+          },
+          "test": {
+            "n": 5085,
+            "positive": 2285,
+            "groups": 2434
+          }
+        },
+        "123": {
+          "train": {
+            "n": 15896,
+            "positive": 7080,
+            "groups": 7353
+          },
+          "validation": {
+            "n": 5193,
+            "positive": 2622,
+            "groups": 2438
+          },
+          "test": {
+            "n": 6037,
+            "positive": 2659,
+            "groups": 2439
+          }
+        },
+        "2026": {
+          "train": {
+            "n": 16399,
+            "positive": 7451,
+            "groups": 7350
+          },
+          "validation": {
+            "n": 4964,
+            "positive": 2411,
+            "groups": 2440
+          },
+          "test": {
+            "n": 5763,
+            "positive": 2499,
+            "groups": 2440
+          }
+        }
+      }
+    }
+  },
+  "protocol": "60/20/20 approximately, stratified group-disjoint by source family/commit and normalized literal-abstracted template. Devign resplit; not official CodeXGLUE benchmark."
+}

@@ -1,0 +1,13 @@
+test_all_saved_splits_are_independent (test_dataset_splits.DatasetSplits.test_all_saved_splits_are_independent) ... ok
+test_balanced_methods_ignore_quoted_braces (test_research_integrity.IntegrityTests.test_balanced_methods_ignore_quoted_braces) ... ok
+test_comments_and_access_markers_do_not_reveal_labels (test_research_integrity.IntegrityTests.test_comments_and_access_markers_do_not_reveal_labels) ... ok
+test_feature_schema_finite (test_research_integrity.IntegrityTests.test_feature_schema_finite) ... ok
+test_metrics_detect_false_negatives (test_research_integrity.IntegrityTests.test_metrics_detect_false_negatives) ... ok
+test_strings_with_comment_symbols_survive (test_research_integrity.IntegrityTests.test_strings_with_comment_symbols_survive) ... ok
+test_threshold_uses_provided_validation (test_research_integrity.IntegrityTests.test_threshold_uses_provided_validation) ... ok
+test_validation_does_not_expand_train_vocabulary (test_research_integrity.IntegrityTests.test_validation_does_not_expand_train_vocabulary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.613s
+
+OK

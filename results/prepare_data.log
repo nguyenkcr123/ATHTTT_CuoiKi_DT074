@@ -1,0 +1,7 @@
+DEVIGN 27318 functions
+OWASP 2740 files
+JULIET 2542 files 9405 methods
+AUDIT juliet {"raw_samples": 9405, "samples": 6059, "class_counts": {"0": 3565, "1": 2494}, "groups": 247, "conflicting_hashes_removed": 26, "duplicate_or_conflicting_rows_removed": 3346, "processed_sha256": "907000ac5cc77877228b9f4e457c6ab9556d7c49334081fd47a017bdb34924de"}
+AUDIT owasp {"raw_samples": 2740, "samples": 2736, "class_counts": {"1": 1415, "0": 1321}, "groups": 2718, "conflicting_hashes_removed": 0, "duplicate_or_conflicting_rows_removed": 4, "processed_sha256": "e0950f003a4309f0770fff0c41442702e67bf7ab81107b3f3575bc9cf809aa6a"}
+AUDIT devign {"raw_samples": 27318, "samples": 27126, "class_counts": {"1": 12361, "0": 14765}, "groups": 12230, "conflicting_hashes_removed": 92, "duplicate_or_conflicting_rows_removed": 192, "processed_sha256": "b814e98064f9de86b0781766319886c70fcca3085bdd74b59386181bad267449"}
+DATA_READY

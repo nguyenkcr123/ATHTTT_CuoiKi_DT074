@@ -1,0 +1,89 @@
+{
+  "dataset": "juliet",
+  "seed": 2026,
+  "selection_time_utc": "2026-12-02T07:22:25.097135+00:00",
+  "selection_metric": "validation F1, ties PR-AUC",
+  "selected": {
+    "word_lr": {
+      "model": "word_lr",
+      "setting": "C=4.0",
+      "validation_f1": 0.9340974212034384,
+      "validation_pr_auc": 0.9616848234147856,
+      "threshold": 0.48499999999999993,
+      "fit_and_validation_seconds": 0.43543189999763854,
+      "view": "word",
+      "search_seconds": 1.0832253000407945
+    },
+    "char_svm": {
+      "model": "char_svm",
+      "setting": "C=1.0",
+      "validation_f1": 0.9497630331753555,
+      "validation_pr_auc": 0.9762850155432827,
+      "threshold": 0.48499999999999993,
+      "fit_and_validation_seconds": 1.4328267000091728,
+      "view": "char",
+      "search_seconds": 4.808964900003048
+    },
+    "complement_nb": {
+      "model": "complement_nb",
+      "setting": "alpha=0.1",
+      "validation_f1": 0.8607142857142858,
+      "validation_pr_auc": 0.8491447845221081,
+      "threshold": 0.29,
+      "fit_and_validation_seconds": 0.21212790001300164,
+      "view": "word",
+      "search_seconds": 0.6327806999906898
+    },
+    "structural_trees": {
+      "model": "structural_trees",
+      "setting": "depth=None",
+      "validation_f1": 0.8073394495412844,
+      "validation_pr_auc": 0.8956341834866556,
+      "threshold": 0.5149999999999999,
+      "fit_and_validation_seconds": 0.7213196000084281,
+      "view": "structure",
+      "search_seconds": 2.102656000002753
+    },
+    "multiview_v1": {
+      "model": "multiview_v1",
+      "setting": "C=4.0",
+      "validation_f1": 0.9315332690453231,
+      "validation_pr_auc": 0.967377822052806,
+      "threshold": 0.49999999999999994,
+      "fit_and_validation_seconds": 0.5245144999935292,
+      "view": "v1",
+      "search_seconds": 1.2505690999969374
+    },
+    "fused_lr": {
+      "model": "fused_lr",
+      "setting": "C=4.0",
+      "validation_f1": 0.9495718363463368,
+      "validation_pr_auc": 0.9755947972696254,
+      "threshold": 0.42499999999999993,
+      "fit_and_validation_seconds": 2.9093312000040896,
+      "view": "fused",
+      "search_seconds": 6.252866800001357
+    }
+  },
+  "cnn": {
+    "model": "textcnn",
+    "validation_f1": 0.9343200740055504,
+    "validation_pr_auc": 0.9859086231132421,
+    "threshold": 0.5149999999999999,
+    "search_seconds": 19.234579999989364,
+    "setting": "epoch=5;length=256"
+  },
+  "fusion": {
+    "weights": {
+      "fused_lr": 0.25,
+      "char_svm": 0.5,
+      "structural_trees": 0.0,
+      "textcnn": 0.25
+    },
+    "validation_f1": 0.9522900763358778,
+    "validation_pr_auc": 0.983108967381159,
+    "threshold": 0.5149999999999999
+  },
+  "feature_fit_split": "train only",
+  "test_feedback_used": false
+}
