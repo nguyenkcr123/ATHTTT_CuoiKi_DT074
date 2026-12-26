@@ -1,0 +1,30 @@
+{
+  "source_url": "https://github.com/OWASP-Benchmark/BenchmarkJava/tree/da9dbaa896039f9220d6e15ee0efaddb5a479a04",
+  "archive_sha256": "678c73478025a2f2420a7d7152a798163a375fa135f70942bd1fcccdc06cc946",
+  "raw_rows": 21041,
+  "old_overlap_rows_purged": 0,
+  "conflicting_hashes_purged": 0,
+  "samples": 21001,
+  "groups": 19741,
+  "split_seed": 777,
+  "splits": {
+    "train": {
+      "n": 12608,
+      "positives": 7153,
+      "groups": 11841
+    },
+    "validation": {
+      "n": 4176,
+      "positives": 2340,
+      "groups": 3953
+    },
+    "test": {
+      "n": 4217,
+      "positives": 2326,
+      "groups": 3947
+    }
+  },
+  "samples_sha256": "b0babfea721f54ef46a3fc47e7359eea8040a6fb8188a25196782ade38ed638d",
+  "test_status": "sealed; no metrics computed",
+  "protocol_sha256": "8086f44ef84147b58be6cd25f2377fa82f548746c74759b9b8ca09ad1bdf628f"
+}

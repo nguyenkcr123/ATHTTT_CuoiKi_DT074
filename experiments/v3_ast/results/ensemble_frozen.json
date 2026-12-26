@@ -1,0 +1,72 @@
+{
+  "locked_utc": "2026-12-02T08:24:44.325976+00:00",
+  "selection_data": "validation only",
+  "ensemble_rule": "arithmetic mean of the three declared training seeds for each model",
+  "selected": {
+    "token_lr": {
+      "threshold": 0.5149999999999999,
+      "validation_f1": 0.9845094664371773,
+      "validation_pr_auc": 0.9983224686827422,
+      "recall90_threshold": 0.6157015889572233,
+      "recall90_validation_fpr": 0.0
+    },
+    "character_svm": {
+      "threshold": 0.48499999999999993,
+      "validation_f1": 0.9952931108258452,
+      "validation_pr_auc": 0.9993936803558665,
+      "recall90_threshold": 0.5962939215700581,
+      "recall90_validation_fpr": 0.0
+    },
+    "v2_retrained": {
+      "threshold": 0.4549999999999999,
+      "validation_f1": 0.9927288280581694,
+      "validation_pr_auc": 0.9993842307711727,
+      "recall90_threshold": 0.6692699297482655,
+      "recall90_validation_fpr": 0.0
+    },
+    "v3_linear": {
+      "threshold": 0.48499999999999993,
+      "validation_f1": 0.9959271168274384,
+      "validation_pr_auc": 0.999507946246723,
+      "recall90_threshold": 0.5969541123156101,
+      "recall90_validation_fpr": 0.0
+    },
+    "ast_ablation": {
+      "threshold": 0.33499999999999996,
+      "validation_f1": 0.8562968811685748,
+      "validation_pr_auc": 0.9515269460910231,
+      "recall90_threshold": 0.3826548444402644,
+      "recall90_validation_fpr": 0.2717864923747277
+    },
+    "v3_semantic_tree": {
+      "threshold": 0.25999999999999995,
+      "validation_f1": 0.9154389505549949,
+      "validation_pr_auc": 0.9825832682024507,
+      "recall90_threshold": 0.538306583615574,
+      "recall90_validation_fpr": 0.10294117647058823
+    },
+    "textcnn_paper_adaptation": {
+      "threshold": 0.49999999999999994,
+      "validation_f1": 0.9997862791194699,
+      "validation_pr_auc": 0.9999987254141494,
+      "recall90_threshold": 0.6361615359783173,
+      "recall90_validation_fpr": 0.0
+    },
+    "v3_semflow": {
+      "threshold": 0.48499999999999993,
+      "validation_f1": 0.9959271168274384,
+      "validation_pr_auc": 0.999507946246723,
+      "recall90_threshold": 0.5969541123156101,
+      "recall90_validation_fpr": 0.0
+    },
+    "ast_text_ablation": {
+      "threshold": 0.48499999999999993,
+      "validation_f1": 0.9922779922779923,
+      "validation_pr_auc": 0.9990490399518003,
+      "recall90_threshold": 0.6699540890296158,
+      "recall90_validation_fpr": 0.0
+    }
+  },
+  "primary_comparison": "v3_semflow vs textcnn_paper_adaptation",
+  "secondary_comparisons": "V2, token LR, character SVM and AST ablation; report all, no test-based model selection"
+}

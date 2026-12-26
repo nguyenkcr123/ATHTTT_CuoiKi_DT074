@@ -1,0 +1,223 @@
+{
+  "threshold:textcnn_paper_adaptation": {
+    "f1_gain": {
+      "difference": -0.004746954003844506,
+      "ci95_low": -0.007016816440420593,
+      "ci95_high": -0.002782693140145357
+    },
+    "fpr_reduction": {
+      "difference": -0.0015864621893178213,
+      "ci95_low": -0.003642134386923344,
+      "ci95_high": 0.0
+    },
+    "recall_difference": {
+      "difference": -0.008168529664660418,
+      "ci95_low": -0.012137369509463893,
+      "ci95_high": -0.004654951887527809
+    }
+  },
+  "threshold:v2_retrained": {
+    "f1_gain": {
+      "difference": 0.0023581072358320743,
+      "ci95_low": -0.00023003669458699638,
+      "ci95_high": 0.004759428996258342
+    },
+    "fpr_reduction": {
+      "difference": 0.005288207297726071,
+      "ci95_low": 0.00214129898043475,
+      "ci95_high": 0.008630222203582937
+    },
+    "recall_difference": {
+      "difference": 0.00042992261392948983,
+      "ci95_low": -0.0038007962045025824,
+      "ci95_high": 0.004651507978775954
+    }
+  },
+  "threshold:character_svm": {
+    "f1_gain": {
+      "difference": -1.3365430166389913e-05,
+      "ci95_low": -0.0023721880990375697,
+      "ci95_high": 0.002211054193230957
+    },
+    "fpr_reduction": {
+      "difference": 0.0031729243786356425,
+      "ci95_low": 0.0,
+      "ci95_high": 0.006376195536663125
+    },
+    "recall_difference": {
+      "difference": -0.00257953568357705,
+      "ci95_low": -0.006272224869858465,
+      "ci95_high": 0.0012500260633862364
+    }
+  },
+  "threshold:token_lr": {
+    "f1_gain": {
+      "difference": 0.010014095604448214,
+      "ci95_low": 0.0070074610180611095,
+      "ci95_high": 0.013182205582738107
+    },
+    "fpr_reduction": {
+      "difference": 0.004759386567953464,
+      "ci95_low": 0.0015360983102918587,
+      "ci95_high": 0.008448064722743254
+    },
+    "recall_difference": {
+      "difference": 0.015907136715391124,
+      "ci95_low": 0.0109331444353444,
+      "ci95_high": 0.021370253197641367
+    }
+  },
+  "threshold:ast_ablation": {
+    "f1_gain": {
+      "difference": 0.15945004797756746,
+      "ci95_low": 0.14844164124180276,
+      "ci95_high": 0.1695852004844501
+    },
+    "fpr_reduction": {
+      "difference": 0.3278688524590164,
+      "ci95_low": 0.30600307462110904,
+      "ci95_high": 0.3506986813380291
+    },
+    "recall_difference": {
+      "difference": 0.08168529664660351,
+      "ci95_low": 0.06982558504124062,
+      "ci95_high": 0.09420367806630245
+    }
+  },
+  "threshold:ast_text_ablation": {
+    "f1_gain": {
+      "difference": 0.0019397936431705398,
+      "ci95_low": -0.00046838853027460746,
+      "ci95_high": 0.004337803226298497
+    },
+    "fpr_reduction": {
+      "difference": 0.0026441036488630354,
+      "ci95_low": 0.0,
+      "ci95_high": 0.00580789085113777
+    },
+    "recall_difference": {
+      "difference": 0.0017196904557179593,
+      "ci95_low": -0.0025829226236038284,
+      "ci95_high": 0.005972823758463233
+    }
+  },
+  "recall90_threshold:textcnn_paper_adaptation": {
+    "f1_gain": {
+      "difference": -0.0075872272510163485,
+      "ci95_low": -0.010259770477061286,
+      "ci95_high": -0.005128972750486665
+    },
+    "fpr_reduction": {
+      "difference": -0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "recall_difference": {
+      "difference": -0.015047291487532255,
+      "ci95_low": -0.02029614290476215,
+      "ci95_high": -0.010196723335641361
+    }
+  },
+  "recall90_threshold:v2_retrained": {
+    "f1_gain": {
+      "difference": 0.007481464610881616,
+      "ci95_low": 0.004567466314126067,
+      "ci95_high": 0.01082230347273674
+    },
+    "fpr_reduction": {
+      "difference": -0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "recall_difference": {
+      "difference": 0.014617368873602765,
+      "ci95_low": 0.008920136118602729,
+      "ci95_high": 0.021076632029935066
+    }
+  },
+  "recall90_threshold:character_svm": {
+    "f1_gain": {
+      "difference": 0.005926020341927574,
+      "ci95_low": 0.002610556657963231,
+      "ci95_high": 0.009482845885661879
+    },
+    "fpr_reduction": {
+      "difference": 0.0005288207297726071,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0016190180770427733
+    },
+    "recall_difference": {
+      "difference": 0.011177987962166847,
+      "ci95_low": 0.004678611817822675,
+      "ci95_high": 0.018042597396252098
+    }
+  },
+  "recall90_threshold:token_lr": {
+    "f1_gain": {
+      "difference": 0.013931743360820037,
+      "ci95_low": 0.0104797635945037,
+      "ci95_high": 0.01763374006297589
+    },
+    "fpr_reduction": {
+      "difference": 0.0010576414595452142,
+      "ci95_low": 0.0,
+      "ci95_high": 0.002676731250760251
+    },
+    "recall_difference": {
+      "difference": 0.0262252794496991,
+      "ci95_low": 0.01964851908107081,
+      "ci95_high": 0.03316218182898219
+    }
+  },
+  "recall90_threshold:ast_ablation": {
+    "f1_gain": {
+      "difference": 0.15973246213518066,
+      "ci95_low": 0.14820859985080936,
+      "ci95_high": 0.17115257454429186
+    },
+    "fpr_reduction": {
+      "difference": 0.2903225806451613,
+      "ci95_low": 0.26864338687928707,
+      "ci95_high": 0.3120553310505504
+    },
+    "recall_difference": {
+      "difference": 0.10318142734307822,
+      "ci95_low": 0.089615099960115,
+      "ci95_high": 0.11721164245074535
+    }
+  },
+  "recall90_threshold:ast_text_ablation": {
+    "f1_gain": {
+      "difference": 0.009035572961498484,
+      "ci95_low": 0.006134064625204422,
+      "ci95_high": 0.011999680410994546
+    },
+    "fpr_reduction": {
+      "difference": -0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "recall_difference": {
+      "difference": 0.017626827171109194,
+      "ci95_low": 0.012006732400144386,
+      "ci95_high": 0.02337839971578573
+    }
+  },
+  "linear_semantic_ablation": {
+    "f1_gain": {
+      "difference": 0.0019397936431705398,
+      "ci95_low": -0.00046838853027460746,
+      "ci95_high": 0.004337803226298497
+    },
+    "fpr_reduction": {
+      "difference": 0.0026441036488630354,
+      "ci95_low": 0.0,
+      "ci95_high": 0.00580789085113777
+    },
+    "recall_difference": {
+      "difference": 0.0017196904557179593,
+      "ci95_low": -0.0025829226236038284,
+      "ci95_high": 0.005972823758463233
+    }
+  }
+}

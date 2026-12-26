@@ -1,0 +1,23 @@
+{
+  "torch_threads": 1,
+  "sample_count": 512,
+  "selection": "smallest SHA256(ID), independent of labels/confidence",
+  "repeats": 5,
+  "includes": "source normalization, TF-IDF for cascade, CNN only when routed; model load excluded for both",
+  "estimates": {
+    "single": {
+      "ratio_cascade_over_baseline": 0.9355018667700532,
+      "ci95_low": 0.8975108977817334,
+      "ci95_high": 0.9732813325425319,
+      "speedup": 1.0689449540626095,
+      "bootstrap_unit": "case, after averaging five repeats; hardware variability is not fully captured"
+    },
+    "ensemble": {
+      "ratio_cascade_over_baseline": 0.5905553535850545,
+      "ci95_low": 0.5552155511224877,
+      "ci95_high": 0.6293184048664427,
+      "speedup": 1.693321369333714,
+      "bootstrap_unit": "case, after averaging five repeats; hardware variability is not fully captured"
+    }
+  }
+}

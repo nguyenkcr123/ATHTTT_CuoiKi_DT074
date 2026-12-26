@@ -1,0 +1,110 @@
+{
+  "seed": 2026,
+  "frozen_utc": "2026-12-02T08:18:10.845812+00:00",
+  "selected": {
+    "token_lr": {
+      "model": "token_lr",
+      "view": "word",
+      "parameter": 4.0,
+      "threshold": 0.5149999999999999,
+      "validation_f1": 0.9845094664371773,
+      "validation_pr_auc": 0.9983224686827422,
+      "recall90_threshold": 0.6157015889572233,
+      "recall90_validation_fpr": 0.0,
+      "fit_seconds": 1.4721295000053942
+    },
+    "character_svm": {
+      "model": "character_svm",
+      "view": "char",
+      "parameter": 4.0,
+      "threshold": 0.48499999999999993,
+      "validation_f1": 0.9952931108258452,
+      "validation_pr_auc": 0.9993936803558665,
+      "recall90_threshold": 0.5962941253214877,
+      "recall90_validation_fpr": 0.0,
+      "fit_seconds": 4.967538600001717
+    },
+    "v2_retrained": {
+      "model": "v2_retrained",
+      "view": "fused",
+      "parameter": 4.0,
+      "threshold": 0.4549999999999999,
+      "validation_f1": 0.9927288280581694,
+      "validation_pr_auc": 0.9993842307711727,
+      "recall90_threshold": 0.6692699297482655,
+      "recall90_validation_fpr": 0.0,
+      "fit_seconds": 14.537521600024775
+    },
+    "v3_linear": {
+      "model": "v3_linear",
+      "view": "semflow_linear",
+      "parameter": 4.0,
+      "threshold": 0.48499999999999993,
+      "validation_f1": 0.9959271168274384,
+      "validation_pr_auc": 0.999507946246723,
+      "recall90_threshold": 0.5969541123156101,
+      "recall90_validation_fpr": 0.0,
+      "fit_seconds": 16.68357549997745
+    },
+    "ast_ablation": {
+      "model": "ast_ablation",
+      "view": "ast_latent",
+      "parameter": 63,
+      "threshold": 0.33499999999999996,
+      "validation_f1": 0.8562968811685748,
+      "validation_pr_auc": 0.9515269460910231,
+      "recall90_threshold": 0.3826548444402644,
+      "recall90_validation_fpr": 0.2717864923747277,
+      "fit_seconds": 3.9836367999960203
+    },
+    "v3_semantic_tree": {
+      "model": "v3_semantic_tree",
+      "view": "semantic_ast",
+      "parameter": 63,
+      "threshold": 0.25999999999999995,
+      "validation_f1": 0.9154389505549949,
+      "validation_pr_auc": 0.9825832682024507,
+      "recall90_threshold": 0.538306583615574,
+      "recall90_validation_fpr": 0.10294117647058823,
+      "fit_seconds": 6.6406120999890845
+    },
+    "textcnn_paper_adaptation": {
+      "model": "textcnn_paper_adaptation",
+      "view": "code",
+      "best_epoch": 7,
+      "threshold": 0.49999999999999994,
+      "validation_f1": 0.9995726495726496,
+      "validation_pr_auc": 0.9999985427857616,
+      "recall90_threshold": 0.6817647814750671,
+      "recall90_validation_fpr": 0.0
+    },
+    "v3_semflow": {
+      "model": "v3_semflow",
+      "linear_weight": 1.0,
+      "threshold": 0.48499999999999993,
+      "validation_f1": 0.9959271168274384,
+      "validation_pr_auc": 0.999507946246723,
+      "recall90_threshold": 0.5969541123156101,
+      "recall90_validation_fpr": 0.0
+    }
+  },
+  "training_wall_seconds": 285.8167855000065,
+  "used_test_labels": false,
+  "data_sha256": "b0babfea721f54ef46a3fc47e7359eea8040a6fb8188a25196782ade38ed638d",
+  "source_sha256": {
+    "ablation_train.py": "0d116ad8acd5aa19f5e4e21c625987a24f2ccf476dc662740b1a4260f71e30fa",
+    "ast_utils.py": "d1e685c84a26435adb991f9651cb493ad7b7fbf78b23af84daa186338a8a62dd",
+    "evaluate.py": "80467766dfe910a3b78465ae9925b31fb1c0740b73f7942267f602047f0ea8ba",
+    "features.py": "1df52310c6c405f6b600ada1b5b571c72dece78787bd1d525afed6f9b8d87bdf",
+    "prepare.py": "00e482c433939dbdc049be57ba6366c570b0392ca0e809b2c7c703382d112176",
+    "prepare_features.py": "9f3c5f43ea03871eeb48d8f5f85757bd70d1ff63c005cd815c4ae493ca6ba073",
+    "semflow.py": "25fd1b7a6f4af8ecba962b2cdfdfe4c5bdc23487332cdc15078013d7a2249098",
+    "train.py": "12077dea58412f5974ebefa3384ca824090de2ed4419c3c87e3502076cadacb6",
+    "__init__.py": "3d758c6bb94888baf6166ae55e65d6f132932d8acdeba0d264511ace830c778a"
+  },
+  "base_source_sha256": {
+    "src\\models.py": "85a8efae39adf0219e19de4cec9218cb99df7b01175e06229eb7b2748517039f",
+    "src\\preprocessing.py": "4dbfc19d53190dd0d303ee4f58b98e825e1ec689decf3caea38ba471dde94861"
+  },
+  "protocol_sha256": "8086f44ef84147b58be6cd25f2377fa82f548746c74759b9b8ca09ad1bdf628f"
+}

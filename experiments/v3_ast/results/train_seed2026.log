@@ -1,0 +1,15 @@
+SELECTED 2026 token_lr 0.98451
+SELECTED 2026 character_svm 0.99529
+SELECTED 2026 v2_retrained 0.99273
+SELECTED 2026 v3_linear 0.99593
+SELECTED 2026 ast_ablation 0.8563
+SELECTED 2026 v3_semantic_tree 0.91544
+CNN_EPOCH 1 val_f1 0.9388
+CNN_EPOCH 2 val_f1 0.9761
+CNN_EPOCH 3 val_f1 0.9897
+CNN_EPOCH 4 val_f1 0.9972
+CNN_EPOCH 5 val_f1 0.9985
+CNN_EPOCH 6 val_f1 0.9991
+CNN_EPOCH 7 val_f1 0.9996
+CNN_EPOCH 8 val_f1 0.9994
+FROZEN 2026 {'model': 'v3_semflow', 'linear_weight': 1.0, 'threshold': 0.48499999999999993, 'validation_f1': 0.9959271168274384, 'validation_pr_auc': 0.999507946246723, 'recall90_threshold': 0.5969541123156101, 'recall90_validation_fpr': 0.0}

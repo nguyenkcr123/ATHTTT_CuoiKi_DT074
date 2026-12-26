@@ -1,0 +1,12 @@
+{
+  "registered_utc": "2026-12-02T08:30:14.062132+00:00",
+  "reason": "Initial batch-64 run contained a large timing outlier. Confirm primary batch-1 result without changing model, gates, sample or dropping original observations.",
+  "sample_count": 512,
+  "repeats": 3,
+  "batch_size": 1,
+  "modes": [
+    "single",
+    "ensemble"
+  ],
+  "source_sha256": "ec3a19c642cef501e4aa19b836487ece005bc2b887e3fbbbf609c0f33a73c099"
+}

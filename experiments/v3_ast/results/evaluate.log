@@ -1,0 +1,13 @@
+SCORED 42
+SCORED 123
+SCORED 2026
+                   model       f1  precision   recall  false_positive_rate
+                token_lr 0.984809   0.994303 0.975494             0.006875
+           character_svm 0.994836   0.995693 0.993981             0.005288
+            v2_retrained 0.992465   0.993963 0.990972             0.007403
+               v3_linear 0.994823   0.998268 0.991402             0.002115
+            ast_ablation 0.835373   0.772263 0.909716             0.329984
+        v3_semantic_tree 0.903470   0.842634 0.973775             0.223691
+textcnn_paper_adaptation 0.999570   0.999570 0.999570             0.000529
+              v3_semflow 0.994823   0.998268 0.991402             0.002115
+       ast_text_ablation 0.992883   0.996106 0.989682             0.004759

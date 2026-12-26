@@ -1,0 +1,63 @@
+LATENCY single 1 0 baseline 0.545
+LATENCY single 1 0 cascade 0.589
+LATENCY single 1 1 cascade 0.479
+LATENCY single 1 1 baseline 0.541
+LATENCY single 1 2 baseline 0.553
+LATENCY single 1 2 cascade 0.501
+LATENCY single 1 3 cascade 0.494
+LATENCY single 1 3 baseline 0.551
+LATENCY single 1 4 baseline 0.532
+LATENCY single 1 4 cascade 0.481
+LATENCY single 64 0 baseline 0.368
+LATENCY single 64 0 cascade 0.277
+LATENCY single 64 1 cascade 0.248
+LATENCY single 64 1 baseline 0.346
+LATENCY single 64 2 baseline 0.35
+LATENCY single 64 2 cascade 0.243
+LATENCY single 64 3 cascade 0.239
+LATENCY single 64 3 baseline 0.36
+LATENCY single 64 4 baseline 0.353
+LATENCY single 64 4 cascade 0.239
+LATENCY ensemble 1 0 baseline 1.23
+LATENCY ensemble 1 0 cascade 0.699
+LATENCY ensemble 1 1 cascade 0.726
+LATENCY ensemble 1 1 baseline 1.178
+LATENCY ensemble 1 2 baseline 1.228
+LATENCY ensemble 1 2 cascade 0.743
+LATENCY ensemble 1 3 cascade 0.775
+LATENCY ensemble 1 3 baseline 1.359
+LATENCY ensemble 1 4 baseline 4.742
+LATENCY ensemble 1 4 cascade 2.825
+LATENCY ensemble 64 0 baseline 3.195
+LATENCY ensemble 64 0 cascade 1.37
+LATENCY ensemble 64 1 cascade 1.35
+LATENCY ensemble 64 1 baseline 3.177
+LATENCY ensemble 64 2 baseline 3.162
+LATENCY ensemble 64 2 cascade 1.385
+LATENCY ensemble 64 3 cascade 1.371
+LATENCY ensemble 64 3 baseline 63.801
+LATENCY ensemble 64 4 baseline 1.15
+LATENCY ensemble 64 4 cascade 0.406
+{
+  "torch_threads": 1,
+  "sample_count": 512,
+  "selection": "smallest SHA256(ID), independent of labels/confidence",
+  "repeats": 5,
+  "includes": "source normalization, TF-IDF for cascade, CNN only when routed; model load excluded for both",
+  "estimates": {
+    "single": {
+      "ratio_cascade_over_baseline": 0.9355018667700532,
+      "ci95_low": 0.8975108977817334,
+      "ci95_high": 0.9732813325425319,
+      "speedup": 1.0689449540626095,
+      "bootstrap_unit": "case, after averaging five repeats; hardware variability is not fully captured"
+    },
+    "ensemble": {
+      "ratio_cascade_over_baseline": 0.5905553535850545,
+      "ci95_low": 0.5552155511224877,
+      "ci95_high": 0.6293184048664427,
+      "speedup": 1.693321369333714,
+      "bootstrap_unit": "case, after averaging five repeats; hardware variability is not fully captured"
+    }
+  }
+}

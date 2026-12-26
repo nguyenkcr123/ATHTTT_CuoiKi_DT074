@@ -1,0 +1,11 @@
+{
+  "model": "DT074-SelectiveCNN",
+  "score": 0.0,
+  "threshold": 0.49999999999999994,
+  "used_cnn": false,
+  "file": "C:\\Users\\CongNguyen\\Downloads\\ATHTTT_CuoiKi\\experiments\\v3_ast\\results\\demo_input.java",
+  "predicted_vulnerable": false,
+  "score_interpretation": "Uncalibrated model score, not an exploitation probability.",
+  "review_evidence": [],
+  "evidence_scope": "Bounded heuristic flow analysis for review; locations are not a proof of exploitability."
+}

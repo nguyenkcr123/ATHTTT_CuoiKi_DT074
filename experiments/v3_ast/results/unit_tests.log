@@ -1,0 +1,15 @@
+test_constant_folding (test_semflow.FlowTests.test_constant_folding) ... ok
+test_context_does_not_depend_on_names_or_comments (test_semflow.FlowTests.test_context_does_not_depend_on_names_or_comments) ... ok
+test_helper_preserves_taint (test_semflow.FlowTests.test_helper_preserves_taint) ... ok
+test_helper_replaces_taint (test_semflow.FlowTests.test_helper_replaces_taint) ... ok
+test_html_sanitizer_is_context_specific (test_semflow.FlowTests.test_html_sanitizer_is_context_specific) ... ok
+test_map_overwrite (test_semflow.FlowTests.test_map_overwrite) ... ok
+test_overwrite_removes_taint (test_semflow.FlowTests.test_overwrite_removes_taint) ... ok
+test_skeleton_ignores_test_ids_and_literals (test_semflow.FlowTests.test_skeleton_ignores_test_ids_and_literals) ... ok
+test_source_sql (test_semflow.FlowTests.test_source_sql) ... ok
+test_unreachable_branch (test_semflow.FlowTests.test_unreachable_branch) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>DT074-V4 · Báo cáo thực nghiệm đa miền &amp; LineAttnNet</title>
+<style>
+body{font:15px/1.6 system-ui,-apple-system,sans-serif;max-width:1120px;margin:32px auto;padding:0 20px;color:#172938;background:#f4f7f9}
+main{background:#fff;border:1px solid #d9e3ea;border-radius:14px;padding:28px 32px}
+h1{margin:0 0 8px;font-size:26px}h2{margin:26px 0 10px;font-size:19px;border-bottom:1px solid #e4ecf1;padding-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e4ecf1}th{background:#f0f5f8;color:#33495a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.card{background:#f4faf9;border:1px solid #c5ddd9;border-radius:10px;padding:12px 14px}
+.card span{display:block;font-size:12px;color:#4f6676}.card strong{font-size:20px;color:#0e5c53}
+.note{font-size:12.5px;color:#5b6e7d}
+</style></head><body><main>
+<h1>DT074-V4: Multi-Domain Line-Attention Selective Cascade</h1>
+<p class="note">Thí nghiệm độc lập với V1–V3 (seed chia mới 202612, không rò rỉ ID/hash/template/group). Train=16659, Val=5394, Test=5007 (OWASP 1.1 + Juliet 1.3), Holdout ngoài OWASP 1.2=2736.</p>
+
+<div class="cards">
+  <div class="card"><span>V4 Cascade F1 tổng thể</span><strong>99.39%</strong></div>
+  <div class="card"><span>Juliet F1 (vs V3 48.39%)</span><strong>97.29%</strong></div>
+  <div class="card"><span>Juliet Pairwise P-C (PrimeVul)</span><strong>95.86%</strong></div>
+  <div class="card"><span>CWE Accuracy (LineAttnNet)</span><strong>99.72%</strong></div>
+  <div class="card"><span>CPU Batch-1 Mean Latency</span><strong>7.357 ms (1.75×)</strong></div>
+</div>
+
+<h2>1. So sánh trên tập Test đa miền (5.007 mẫu, 3-seed ensemble)</h2>
+<table>
+  <thead><tr><th>Mô hình</th><th>Overall F1</th><th>ECE-10 ↓</th><th>Brier ↓</th><th>Juliet F1</th><th>Juliet FPR ↓</th><th>Juliet P-C ↑</th><th>OWASP 1.1 F1</th></tr></thead>
+  <tbody><tr><td>Token TF-IDF + LR (V4 split)</td><td>97.85%</td><td>0.0885</td><td>0.0335</td><td>95.29%</td><td>0.87%</td><td>88.89%</td><td>98.23%</td></tr><tr><td>Char TF-IDF + Linear SVM (V4 split)</td><td>98.83%</td><td>0.2035</td><td>0.0622</td><td>97.20%</td><td>0.87%</td><td>94.77%</td><td>99.08%</td></tr><tr><td>Stage-1 Calibrated LR + SecFeatures</td><td>98.72%</td><td>0.0421</td><td>0.0176</td><td>97.65%</td><td>1.52%</td><td>96.30%</td><td>98.89%</td></tr><tr><td>TextCNN (Kim 2014 / V3 arch on V4 split)</td><td>99.33%</td><td>0.0113</td><td>0.0046</td><td>95.57%</td><td>0.43%</td><td>88.45%</td><td>99.89%</td></tr><tr><td>DT074-V4 LineAttnNet (Full)</td><td>99.61%</td><td>0.0131</td><td>0.0039</td><td>97.19%</td><td>4.56%</td><td>95.42%</td><td>100.00%</td></tr><tr style="font-weight:700;background:#eef7f5"><td>DT074-V4 Selective LineAttn Cascade (Đề xuất)</td><td>99.39%</td><td>0.0240</td><td>0.0070</td><td>97.29%</td><td>3.47%</td><td>95.86%</td><td>99.72%</td></tr><tr><td>DT074-V3 SelectiveCNN (Đóng băng, chỉ train OWASP 1.1)</td><td>91.62%</td><td>0.0839</td><td>0.0862</td><td>48.39%</td><td>69.41%</td><td>2.18%</td><td>99.96%</td></tr></tbody>
+</table>
+<p class="note">Cổng cascade V4 đóng băng trên validation: [0.15, 0.82], ngưỡng=0.155; chỉ gọi LineAttnNet trên 10.21% mẫu test, trả xác suất hiệu chuẩn bằng Temperature Scaling (không trả cứng 0/1).</p>
+
+<h2>2. Khoảng tin cậy Bootstrap 95% theo nhóm (1.000 lần)</h2>
+<table>
+  <thead><tr><th>Phép so sánh</th><th>Chênh lệch F1</th><th>CI 95% F1</th><th>Giảm FPR</th></tr></thead>
+  <tbody><tr><td>V4 Cascade − TextCNN (Tổng thể)</td><td>+0.05 điểm %</td><td>[-0.27; +0.38] điểm %</td><td>-0.87 điểm %</td></tr><tr><td>V4 Cascade − TextCNN (Juliet)</td><td>+1.90 điểm %</td><td>[-0.18; +4.81] điểm %</td><td>-3.19 điểm %</td></tr><tr><td>V4 Cascade − V3 Đóng băng (Juliet)</td><td>+48.73 điểm %</td><td>[+41.59; +55.15] điểm %</td><td>+65.68 điểm %</td></tr><tr><td>V4 Cascade − V4 LineAttnNet Đầy đủ</td><td>-0.22 điểm %</td><td>[-0.44; -0.02] điểm %</td><td>-0.05 điểm %</td></tr></tbody>
+</table>
+
+<h2>3. Tốc độ suy luận CPU 1 luồng, Batch 1 (256 mẫu × 2 lượt)</h2>
+<p>LineAttnNet đầy đủ: <b>12.879 ms/mẫu</b> (p95 17.935 ms) → DT074-V4 Selective Cascade: <b>7.357 ms/mẫu</b> (p95 17.358 ms), giảm <b>42.87%</b> thời gian (nhanh <b>1.75×</b>), tránh gọi mạng neural trên <b>89.06%</b> mẫu.</p>
+
+<h2>4. Holdout ngoài OWASP 1.2 (2.736 mẫu đã khử trùng với V4 train/val)</h2>
+<table>
+  <thead><tr><th>Mô hình</th><th>F1</th><th>Precision</th><th>Recall</th><th>FPR ↓</th><th>ECE-10 ↓</th></tr></thead>
+  <tbody><tr><td>TextCNN (Kim 2014 / V3 arch on V4 split)</td><td>52.48%</td><td>97.50%</td><td>35.90%</td><td>0.98%</td><td>0.1444</td></tr><tr><td>DT074-V4 LineAttnNet (Full)</td><td>89.63%</td><td>81.49%</td><td>99.58%</td><td>24.22%</td><td>0.0813</td></tr><tr><td>DT074-V4 Selective LineAttn Cascade (Đề xuất)</td><td>66.75%</td><td>80.89%</td><td>56.82%</td><td>14.38%</td><td>0.2838</td></tr><tr><td>DT074-V3 SelectiveCNN (Đóng băng, chỉ train OWASP 1.1)</td><td>92.89%</td><td>98.11%</td><td>88.20%</td><td>1.82%</td><td>0.0722</td></tr></tbody>
+</table>
+
+<h2>5. Kiểm tra cặp DEMO_JAVA (8 có lỗi / 8 đã sửa — chưa từng có trong tập train)</h2>
+<p>V3 đóng băng: TP=7/8, FP=6/8 (Accuracy 56.25%) → <b>V4 Cascade: TP=7/8, FP=8/8 (Accuracy 43.75%)</b>.</p>
+<table>
+  <thead><tr><th>File</th><th>Nhãn</th><th>V3 SelectiveCNN</th><th>V4 Selective Cascade</th><th>V4 Top CWE</th></tr></thead>
+  <tbody><tr><td>01_CO_LO_HONG/CipherExample.java</td><td>Có lỗi</td><td>An toàn (0.000)</td><td>An toàn (0.072)</td><td>Khác</td></tr><tr><td>01_CO_LO_HONG/CommandExample.java</td><td>Có lỗi</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (0.999)</td><td>Khác</td></tr><tr><td>01_CO_LO_HONG/HashExample.java</td><td>Có lỗi</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (1.000)</td><td>Khác</td></tr><tr><td>01_CO_LO_HONG/LdapExample.java</td><td>Có lỗi</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (1.000)</td><td>Khác</td></tr><tr><td>01_CO_LO_HONG/PathExample.java</td><td>Có lỗi</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (0.999)</td><td>Khác</td></tr><tr><td>01_CO_LO_HONG/SqlExample.java</td><td>Có lỗi</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (1.000)</td><td>CWE-89</td></tr><tr><td>01_CO_LO_HONG/XpathExample.java</td><td>Có lỗi</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (1.000)</td><td>CWE-643</td></tr><tr><td>01_CO_LO_HONG/XssExample.java</td><td>Có lỗi</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (0.963)</td><td>Khác</td></tr><tr><td>02_DA_KHAC_PHUC/CipherExample.java</td><td>Đã sửa</td><td>An toàn (0.000)</td><td>Cảnh báo (0.947)</td><td>Khác</td></tr><tr><td>02_DA_KHAC_PHUC/CommandExample.java</td><td>Đã sửa</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (1.000)</td><td>Khác</td></tr><tr><td>02_DA_KHAC_PHUC/HashExample.java</td><td>Đã sửa</td><td>An toàn (0.000)</td><td>Cảnh báo (0.925)</td><td>Khác</td></tr><tr><td>02_DA_KHAC_PHUC/LdapExample.java</td><td>Đã sửa</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (1.000)</td><td>Khác</td></tr><tr><td>02_DA_KHAC_PHUC/PathExample.java</td><td>Đã sửa</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (0.999)</td><td>Khác</td></tr><tr><td>02_DA_KHAC_PHUC/SqlExample.java</td><td>Đã sửa</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (0.979)</td><td>Khác</td></tr><tr><td>02_DA_KHAC_PHUC/XpathExample.java</td><td>Đã sửa</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (1.000)</td><td>CWE-501</td></tr><tr><td>02_DA_KHAC_PHUC/XssExample.java</td><td>Đã sửa</td><td>Cảnh báo (1.000)</td><td>Cảnh báo (0.226)</td><td>Khác</td></tr></tbody>
+</table>
+</main></body></html>

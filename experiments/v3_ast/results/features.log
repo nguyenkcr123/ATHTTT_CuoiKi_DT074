@@ -1,0 +1,11 @@
+FLOW train 2000
+FLOW train 4000
+FLOW train 6000
+FLOW train 8000
+FLOW train 10000
+FLOW train 12000
+FLOW_READY train 9.1
+FLOW validation 2000
+FLOW validation 4000
+FLOW_READY validation 3.1
+FEATURES_READY 12608 4176

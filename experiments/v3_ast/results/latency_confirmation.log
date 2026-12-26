@@ -1,0 +1,30 @@
+CONFIRM single 0 cascade
+CONFIRM single 0 baseline
+CONFIRM single 1 baseline
+CONFIRM single 1 cascade
+CONFIRM single 2 cascade
+CONFIRM single 2 baseline
+CONFIRM ensemble 0 cascade
+CONFIRM ensemble 0 baseline
+CONFIRM ensemble 1 baseline
+CONFIRM ensemble 1 cascade
+CONFIRM ensemble 2 cascade
+CONFIRM ensemble 2 baseline
+{
+  "single": {
+    "baseline_mean_ms": 1.0475728515625,
+    "cascade_mean_ms": 0.9761942057291666,
+    "ratio": 0.9318628334756203,
+    "speedup": 1.073119309062091,
+    "ci95_low": 0.8947096039802481,
+    "ci95_high": 0.9741129317008813
+  },
+  "ensemble": {
+    "baseline_mean_ms": 2.386317447916667,
+    "cascade_mean_ms": 1.4070341796874999,
+    "ratio": 0.5896257352163631,
+    "speedup": 1.6959911012585809,
+    "ci95_low": 0.5513936304507456,
+    "ci95_high": 0.6287957879445977
+  }
+}

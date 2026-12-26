@@ -1,0 +1,28 @@
+{
+  "fpr_improvement_passed": true,
+  "efficiency_with_noninferiority_passed": true,
+  "v2_false_positives": 14,
+  "v3_false_positives": 4,
+  "fpr_relative_reduction": 0.7142857142857142,
+  "cnn_f1": 0.9995700773860704,
+  "cascade_f1": 0.9984949473231564,
+  "cascade_f1_loss_percentage_points": 0.10751300629140426,
+  "cnn_calls_reduced": 0.7472136589992886,
+  "confirmed_batch1_ensemble_speedup": 1.6959911012585809,
+  "confirmed_batch1_ensemble_time_reduction": 0.4103742647836369,
+  "f1_gain_ci95": {
+    "difference": -0.0010751300629141536,
+    "ci95_low": -0.002139517976154906,
+    "ci95_high": -0.0002152828185075062
+  },
+  "latency_confirmation": {
+    "baseline_mean_ms": 2.386317447916667,
+    "cascade_mean_ms": 1.4070341796874999,
+    "ratio": 0.5896257352163631,
+    "speedup": 1.6959911012585809,
+    "ci95_low": 0.5513936304507456,
+    "ci95_high": 0.6287957879445977
+  },
+  "verification_status": "passed",
+  "scope": "OWASP Java 1.1 synthetic heldout, CPU, adapted TextCNN reference; no claim of beating Assal qualitative findings, original paper scores, Devign, production projects or SOTA."
+}

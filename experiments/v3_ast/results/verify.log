@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "heldout_metric_rows_recomputed": 72,
+  "train_validation_test_disjoint": true,
+  "source_and_protocol_freezes": "passed",
+  "test_samples": 4217,
+  "serving_checks": [
+    {
+      "mode": "single",
+      "samples": 64,
+      "max_score_error": 3.725290298461914e-09
+    },
+    {
+      "mode": "ensemble",
+      "samples": 64,
+      "max_score_error": 1.2417634351336027e-09
+    }
+  ],
+  "claim_boundary": "Numerical/package checks, not a proof of sound Java analysis, production generalization or a faithful reproduction of the original papers."
+}

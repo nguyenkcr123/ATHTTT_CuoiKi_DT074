@@ -1,0 +1,47 @@
+[
+  {
+    "model": "v3_semflow",
+    "linear_weight": 0.0,
+    "threshold": 0.25999999999999995,
+    "validation_f1": 0.9154389505549949,
+    "validation_pr_auc": 0.9825832682024507,
+    "recall90_threshold": 0.538306583615574,
+    "recall90_validation_fpr": 0.10294117647058823
+  },
+  {
+    "model": "v3_semflow",
+    "linear_weight": 0.25,
+    "threshold": 0.43999999999999995,
+    "validation_f1": 0.9439664218258133,
+    "validation_pr_auc": 0.9929993769909569,
+    "recall90_threshold": 0.6233495308198925,
+    "recall90_validation_fpr": 0.017973856209150325
+  },
+  {
+    "model": "v3_semflow",
+    "linear_weight": 0.5,
+    "threshold": 0.5149999999999999,
+    "validation_f1": 0.9857758620689655,
+    "validation_pr_auc": 0.9989774583785671,
+    "recall90_threshold": 0.648927900957778,
+    "recall90_validation_fpr": 0.0
+  },
+  {
+    "model": "v3_semflow",
+    "linear_weight": 0.75,
+    "threshold": 0.4699999999999999,
+    "validation_f1": 0.9946432397685879,
+    "validation_pr_auc": 0.9995607873855966,
+    "recall90_threshold": 0.5303506182854553,
+    "recall90_validation_fpr": 0.0
+  },
+  {
+    "model": "v3_semflow",
+    "linear_weight": 1.0,
+    "threshold": 0.48499999999999993,
+    "validation_f1": 0.9959271168274384,
+    "validation_pr_auc": 0.999507946246723,
+    "recall90_threshold": 0.5969541123156101,
+    "recall90_validation_fpr": 0.0
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "opened_after_frozen_utc": "2026-12-02T08:24:44.325976+00:00",
+  "test_samples": 4217,
+  "groups": 3947,
+  "source_feature_seconds": 13.082355499995174,
+  "note": "No further model or threshold changes are permitted from these heldout results."
+}
