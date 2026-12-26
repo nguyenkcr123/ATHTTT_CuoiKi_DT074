@@ -1,0 +1,806 @@
+{
+  "rule_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+  "method": "First 10 SHA256(ID) per target CWE and label, from existing fixed OWASP test only.",
+  "samples": [
+    {
+      "id": "owasp11:BenchmarkTest14233",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09139",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest06033",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest05464",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11028",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01684",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest06709",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15493",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18000",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11697",
+      "label": 0,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18558",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest16703",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02351",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15433",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest12978",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest12939",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04217",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04822",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18605",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01712",
+      "label": 1,
+      "cwe": "22"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04490",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest12568",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest06972",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest20091",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18268",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13163",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11351",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00634",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18189",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17074",
+      "label": 0,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17031",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00721",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00714",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01898",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest08253",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00633",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15806",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17648",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17694",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest08261",
+      "label": 1,
+      "cwe": "78"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15630",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14975",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest03079",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11236",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13703",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest20669",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest03085",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01878",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest12497",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00517",
+      "label": 0,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09969",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14968",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01196",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04355",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18711",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18105",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18699",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15030",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11986",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18101",
+      "label": 1,
+      "cwe": "79"
+    },
+    {
+      "id": "owasp11:BenchmarkTest07123",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15894",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01470",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest19720",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02820",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest05316",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14018",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04063",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13463",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest10227",
+      "label": 0,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest06464",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04651",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00932",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09007",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest10252",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09627",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15337",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest08366",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15336",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest08437",
+      "label": 1,
+      "cwe": "89"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17412",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest20547",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00466",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest19188",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14840",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest20543",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest15430",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest16785",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest20461",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02279",
+      "label": 0,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17942",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01650",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14838",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest07271",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14829",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01000",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18029",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17414",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02360",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14918",
+      "label": 1,
+      "cwe": "90"
+    },
+    {
+      "id": "owasp11:BenchmarkTest07248",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest20438",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01635",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest08481",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09752",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17275",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09746",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest10978",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest10971",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest05959",
+      "label": 0,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11649",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02256",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest07868",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09740",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02902",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest00366",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest18533",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest17283",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09111",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest19128",
+      "label": 1,
+      "cwe": "327"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13026",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest12419",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04281",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest10477",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest07985",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14293",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest19313",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13035",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest06755",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest12439",
+      "label": 0,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest07416",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04285",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09921",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest10484",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest05519",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13048",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13701",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13695",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest14956",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest03653",
+      "label": 1,
+      "cwe": "328"
+    },
+    {
+      "id": "owasp11:BenchmarkTest19117",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09730",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02870",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest21030",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest04731",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest16639",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest01590",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest21029",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13506",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest07819",
+      "label": 0,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest05340",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09082",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest13504",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest19770",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest03480",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest10962",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest02222",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11595",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest11602",
+      "label": 1,
+      "cwe": "643"
+    },
+    {
+      "id": "owasp11:BenchmarkTest09084",
+      "label": 1,
+      "cwe": "643"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "sast": {"minimum_severity": "MEDIUM", "max_allowed": 0},
+  "dependencies": {"minimum_severity": "HIGH", "max_allowed": 0},
+  "secrets": {"minimum_severity": "UNKNOWN", "max_allowed": 0}
+}

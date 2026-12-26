@@ -1,0 +1,6 @@
+class Demo {
+ void doPost(Request request, Response response) throws Exception {
+  String x=request.getParameter("x");
+  File f=new File(x);
+ }
+}

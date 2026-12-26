@@ -1,0 +1,38 @@
+{
+  "scope": "Authored regression fixtures only; not independent dataset generalization.",
+  "engine_version": "1.181.0",
+  "files": 22,
+  "true_positive_locations": 11,
+  "false_positive_locations": 0,
+  "missed_locations": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "unexpected": [],
+  "missing": [],
+  "trace_checks": [
+    {
+      "file": "unrelated_source.java",
+      "passed": true,
+      "source_lines": [
+        4
+      ]
+    },
+    {
+      "file": "multiline_sql.java",
+      "passed": true,
+      "source_lines": [
+        3
+      ]
+    },
+    {
+      "file": "unicode_sql.java",
+      "passed": true,
+      "source_lines": [
+        4
+      ]
+    }
+  ],
+  "scan_errors": [],
+  "rules_sha256": "955205e243d69cd2d4af9a85ff219d4476eed0aa7624bb4af83dbbf51788143e",
+  "passed": true
+}

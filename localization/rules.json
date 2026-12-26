@@ -1,0 +1,1570 @@
+{
+  "rules": [
+    {
+      "id": "dt074.java.sql-injection",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Dữ liệu bên ngoài đi vào câu SQL",
+      "metadata": {
+        "cwe": "CWE-89",
+        "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+        "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép trực tiếp đầu vào vào câu SQL.",
+        "fix_before": "String sql = \"SELECT * FROM users WHERE name = '\" + user + \"'\";\nstmt.executeQuery(sql);",
+        "fix_after": "PreparedStatement ps = conn.prepareStatement(\"SELECT * FROM users WHERE name = ?\");\nps.setString(1, user);\nps.executeQuery();",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "pattern": "$R.getParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterValues(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterMap(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaders(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaderNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getQueryString(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getPathInfo(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURI(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURL(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheValue(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getInputStream(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getReader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "System.getenv(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$S.nextLine()",
+          "exact": true
+        },
+        {
+          "pattern": "$B.readLine()",
+          "exact": true
+        }
+      ],
+      "pattern-propagators": [
+        {
+          "pattern": "$MAP.put($K, $V)",
+          "from": "$V",
+          "to": "$MAP"
+        },
+        {
+          "pattern": "$LIST.add($V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$LIST.add($I, $V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$SB.append($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$SB.insert($I, $V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "new StringBuilder($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$V = $MAP.get($K)",
+          "from": "$MAP",
+          "to": "$V"
+        },
+        {
+          "pattern": "$V = $LIST.get($I)",
+          "from": "$LIST",
+          "to": "$V"
+        },
+        {
+          "pattern": "$ARR[$I] = $V",
+          "from": "$V",
+          "to": "$ARR"
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "patterns": [
+            {
+              "pattern": "$S.executeQuery($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$S.executeUpdate($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$S.execute($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$S.executeLargeUpdate($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$S.addBatch($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$S.prepareStatement($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$S.prepareCall($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$JT.queryForObject($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$JT.queryForList($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$JT.queryForRowSet($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$JT.queryForMap($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$JT.batchUpdate($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dt074.java.command-injection",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+      "metadata": {
+        "cwe": "CWE-78",
+        "title_vi": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+        "advice_vi": "Tránh đưa đầu vào người dùng vào lệnh shell. Dùng danh sách lệnh cố định (allowlist) và truyền tham số tách biệt.",
+        "fix_before": "Runtime.getRuntime().exec(\"ping \" + host);",
+        "fix_after": "if (!ALLOWED.contains(action)) throw new IllegalArgumentException();\nnew ProcessBuilder(\"/usr/bin/java\", \"-version\").start();",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "pattern": "$R.getParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterValues(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterMap(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaders(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaderNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getQueryString(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getPathInfo(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURI(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURL(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheValue(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getInputStream(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getReader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "System.getenv(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$S.nextLine()",
+          "exact": true
+        },
+        {
+          "pattern": "$B.readLine()",
+          "exact": true
+        }
+      ],
+      "pattern-propagators": [
+        {
+          "pattern": "$MAP.put($K, $V)",
+          "from": "$V",
+          "to": "$MAP"
+        },
+        {
+          "pattern": "$LIST.add($V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$LIST.add($I, $V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$SB.append($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$SB.insert($I, $V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "new StringBuilder($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$V = $MAP.get($K)",
+          "from": "$MAP",
+          "to": "$V"
+        },
+        {
+          "pattern": "$V = $LIST.get($I)",
+          "from": "$LIST",
+          "to": "$V"
+        },
+        {
+          "pattern": "$ARR[$I] = $V",
+          "from": "$V",
+          "to": "$ARR"
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "patterns": [
+            {
+              "pattern": "$R.exec($CMD, ...)"
+            },
+            {
+              "focus-metavariable": "$CMD"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new ProcessBuilder($CMD, ...)"
+            },
+            {
+              "focus-metavariable": "$CMD"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$PB.command($CMD, ...)"
+            },
+            {
+              "focus-metavariable": "$CMD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dt074.java.path-traversal",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Dữ liệu bên ngoài đi vào đường dẫn tệp",
+      "metadata": {
+        "cwe": "CWE-22",
+        "title_vi": "Dữ liệu bên ngoài đi vào đường dẫn tệp",
+        "advice_vi": "Chuẩn hóa đường dẫn bằng toRealPath()/normalize() và kiểm tra đường dẫn kết quả phải nằm trong thư mục gốc cho phép.",
+        "fix_before": "FileInputStream fis = new FileInputStream(\"/data/\" + filename);",
+        "fix_after": "Path root = Path.of(\"/data\").toRealPath();\nPath target = root.resolve(filename).toRealPath();\nif (!target.startsWith(root)) throw new SecurityException();\nFiles.newInputStream(target);",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "pattern": "$R.getParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterValues(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterMap(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaders(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaderNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getQueryString(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getPathInfo(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURI(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURL(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheValue(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getInputStream(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getReader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "System.getenv(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$S.nextLine()",
+          "exact": true
+        },
+        {
+          "pattern": "$B.readLine()",
+          "exact": true
+        }
+      ],
+      "pattern-propagators": [
+        {
+          "pattern": "$MAP.put($K, $V)",
+          "from": "$V",
+          "to": "$MAP"
+        },
+        {
+          "pattern": "$LIST.add($V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$LIST.add($I, $V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$SB.append($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$SB.insert($I, $V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "new StringBuilder($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$V = $MAP.get($K)",
+          "from": "$MAP",
+          "to": "$V"
+        },
+        {
+          "pattern": "$V = $LIST.get($I)",
+          "from": "$LIST",
+          "to": "$V"
+        },
+        {
+          "pattern": "$ARR[$I] = $V",
+          "from": "$V",
+          "to": "$ARR"
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "patterns": [
+            {
+              "pattern": "new File($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new java.io.File($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new FileInputStream($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new java.io.FileInputStream($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new FileOutputStream($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new java.io.FileOutputStream($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new FileReader($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new java.io.FileReader($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new FileWriter($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new java.io.FileWriter($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new RandomAccessFile($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new java.io.RandomAccessFile($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new File($BASE, $PATH)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "new java.io.File($BASE, $PATH)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "Paths.get($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "java.nio.file.Paths.get($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "Path.of($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "java.nio.file.Path.of($PATH, ...)"
+            },
+            {
+              "focus-metavariable": "$PATH"
+            }
+          ]
+        }
+      ],
+      "pattern-sanitizers": [
+        {
+          "pattern": "$P.toRealPath(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$P.getCanonicalPath()",
+          "exact": true
+        },
+        {
+          "pattern": "$P.normalize()",
+          "exact": true
+        },
+        {
+          "pattern": "FilenameUtils.getName(...)",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "dt074.java.xss",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Dữ liệu bên ngoài được ghi vào phản hồi HTML",
+      "metadata": {
+        "cwe": "CWE-79",
+        "title_vi": "Dữ liệu bên ngoài được ghi vào phản hồi HTML",
+        "advice_vi": "Mã hóa dữ liệu theo ngữ cảnh HTML (ESAPI / HtmlUtils / StringEscapeUtils) trước khi xuất ra response và đặt Content-Type rõ ràng.",
+        "fix_before": "response.getWriter().println(\"<p>Hello \" + name + \"</p>\");",
+        "fix_after": "String safe = Encode.forHtml(name);\nresponse.getWriter().println(\"<p>Hello \" + safe + \"</p>\");",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "pattern": "$R.getParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterValues(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterMap(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaders(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaderNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getQueryString(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getPathInfo(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURI(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURL(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheValue(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getInputStream(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getReader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "System.getenv(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$S.nextLine()",
+          "exact": true
+        },
+        {
+          "pattern": "$B.readLine()",
+          "exact": true
+        }
+      ],
+      "pattern-propagators": [
+        {
+          "pattern": "$MAP.put($K, $V)",
+          "from": "$V",
+          "to": "$MAP"
+        },
+        {
+          "pattern": "$LIST.add($V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$LIST.add($I, $V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$SB.append($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$SB.insert($I, $V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "new StringBuilder($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$V = $MAP.get($K)",
+          "from": "$MAP",
+          "to": "$V"
+        },
+        {
+          "pattern": "$V = $LIST.get($I)",
+          "from": "$LIST",
+          "to": "$V"
+        },
+        {
+          "pattern": "$ARR[$I] = $V",
+          "from": "$V",
+          "to": "$ARR"
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().print($DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().println($DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().write($DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().format($DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().printf($DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().append($DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().format($FMT, $DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$R.getWriter().printf($FMT, $DATA, ...)"
+            },
+            {
+              "focus-metavariable": "$DATA"
+            }
+          ]
+        }
+      ],
+      "pattern-sanitizers": [
+        {
+          "pattern": "$E.encodeForHTML(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$E.encodeForHTMLAttribute(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$E.encodeForJavaScript(...)",
+          "exact": true
+        },
+        {
+          "pattern": "Encode.forHtml(...)",
+          "exact": true
+        },
+        {
+          "pattern": "StringEscapeUtils.escapeHtml4(...)",
+          "exact": true
+        },
+        {
+          "pattern": "StringEscapeUtils.escapeHtml(...)",
+          "exact": true
+        },
+        {
+          "pattern": "HtmlUtils.htmlEscape(...)",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "dt074.java.ldap-injection",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+      "metadata": {
+        "cwe": "CWE-90",
+        "title_vi": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+        "advice_vi": "Dùng bộ lọc LDAP có tham số (ví dụ \"(uid={0})\" kèm mảng tham số) hoặc escape đầu vào bằng ESAPI.encoder().encodeForLDAP().",
+        "fix_before": "ctx.search(\"ou=people\", \"(uid=\" + user + \")\", controls);",
+        "fix_after": "ctx.search(\"ou=people\", \"(uid={0})\", new Object[]{user}, controls);",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "pattern": "$R.getParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterValues(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterMap(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaders(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaderNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getQueryString(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getPathInfo(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURI(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURL(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheValue(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getInputStream(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getReader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "System.getenv(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$S.nextLine()",
+          "exact": true
+        },
+        {
+          "pattern": "$B.readLine()",
+          "exact": true
+        }
+      ],
+      "pattern-propagators": [
+        {
+          "pattern": "$MAP.put($K, $V)",
+          "from": "$V",
+          "to": "$MAP"
+        },
+        {
+          "pattern": "$LIST.add($V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$LIST.add($I, $V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$SB.append($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$SB.insert($I, $V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "new StringBuilder($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$V = $MAP.get($K)",
+          "from": "$MAP",
+          "to": "$V"
+        },
+        {
+          "pattern": "$V = $LIST.get($I)",
+          "from": "$LIST",
+          "to": "$V"
+        },
+        {
+          "pattern": "$ARR[$I] = $V",
+          "from": "$V",
+          "to": "$ARR"
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "patterns": [
+            {
+              "pattern": "$C.search($BASE, $FILTER, $CONTROLS)"
+            },
+            {
+              "focus-metavariable": "$FILTER"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$C.search($BASE, $FILTER, $ARGS, $CONTROLS)"
+            },
+            {
+              "focus-metavariable": "$FILTER"
+            }
+          ]
+        }
+      ],
+      "pattern-sanitizers": [
+        {
+          "pattern": "$E.encodeForLDAP(...)",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "dt074.java.xpath-injection",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+      "metadata": {
+        "cwe": "CWE-643",
+        "title_vi": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+        "advice_vi": "Dùng XPathVariableResolver với biến $var thay vì ghép chuỗi đầu vào vào biểu thức XPath.",
+        "fix_before": "xpath.evaluate(\"//user[@name='\" + user + \"']\", doc);",
+        "fix_after": "xpath.setXPathVariableResolver(v -> user);\nxpath.evaluate(\"//user[@name=$u]\", doc);",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "mode": "taint",
+      "pattern-sources": [
+        {
+          "pattern": "$R.getParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterValues(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getParameterMap(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaders(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getHeaderNames(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getQueryString(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getPathInfo(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURI(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getRequestURL(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheParameter(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheValue(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheCookies(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getTheHeader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getInputStream(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$R.getReader(...)",
+          "exact": true
+        },
+        {
+          "pattern": "System.getenv(...)",
+          "exact": true
+        },
+        {
+          "pattern": "$S.nextLine()",
+          "exact": true
+        },
+        {
+          "pattern": "$B.readLine()",
+          "exact": true
+        }
+      ],
+      "pattern-propagators": [
+        {
+          "pattern": "$MAP.put($K, $V)",
+          "from": "$V",
+          "to": "$MAP"
+        },
+        {
+          "pattern": "$LIST.add($V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$LIST.add($I, $V)",
+          "from": "$V",
+          "to": "$LIST"
+        },
+        {
+          "pattern": "$SB.append($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$SB.insert($I, $V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "new StringBuilder($V)",
+          "from": "$V",
+          "to": "$SB"
+        },
+        {
+          "pattern": "$V = $MAP.get($K)",
+          "from": "$MAP",
+          "to": "$V"
+        },
+        {
+          "pattern": "$V = $LIST.get($I)",
+          "from": "$LIST",
+          "to": "$V"
+        },
+        {
+          "pattern": "$ARR[$I] = $V",
+          "from": "$V",
+          "to": "$ARR"
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "patterns": [
+            {
+              "pattern": "$X.evaluate($QUERY, ...)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "$X.compile($QUERY)"
+            },
+            {
+              "focus-metavariable": "$QUERY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dt074.java.weak-hash",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Sử dụng thuật toán băm yếu (MD2/MD5/SHA-1)",
+      "metadata": {
+        "cwe": "CWE-328",
+        "title_vi": "Sử dụng thuật toán băm yếu (MD2/MD5/SHA-1)",
+        "advice_vi": "Thay MD2/MD5/SHA-1 bằng SHA-256 hoặc SHA-3 để kiểm tra toàn vẹn; với mật khẩu hãy dùng Argon2, BCrypt hoặc PBKDF2.",
+        "fix_before": "MessageDigest md = MessageDigest.getInstance(\"MD5\");",
+        "fix_after": "MessageDigest md = MessageDigest.getInstance(\"SHA-256\");",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "pattern-either": [
+        {
+          "patterns": [
+            {
+              "pattern": "MessageDigest.getInstance($ALGO, ...)"
+            },
+            {
+              "metavariable-regex": {
+                "metavariable": "$ALGO",
+                "regex": "(?i)^[\"\\'](MD2|MD4|MD5|SHA-?1)[\"\\']$"
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "java.security.MessageDigest.getInstance($ALGO, ...)"
+            },
+            {
+              "metavariable-regex": {
+                "metavariable": "$ALGO",
+                "regex": "(?i)^[\"\\'](MD2|MD4|MD5|SHA-?1)[\"\\']$"
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "DigestUtils.getDigest($ALGO)"
+            },
+            {
+              "metavariable-regex": {
+                "metavariable": "$ALGO",
+                "regex": "(?i)^[\"\\'](MD2|MD4|MD5|SHA-?1)[\"\\']$"
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "org.apache.commons.codec.digest.DigestUtils.getDigest($ALGO)"
+            },
+            {
+              "metavariable-regex": {
+                "metavariable": "$ALGO",
+                "regex": "(?i)^[\"\\'](MD2|MD4|MD5|SHA-?1)[\"\\']$"
+              }
+            }
+          ]
+        },
+        {
+          "pattern": "DigestUtils.md5(...)"
+        },
+        {
+          "pattern": "DigestUtils.md5Hex(...)"
+        },
+        {
+          "pattern": "DigestUtils.sha1(...)"
+        },
+        {
+          "pattern": "DigestUtils.sha1Hex(...)"
+        },
+        {
+          "pattern": "DigestUtils.getMd5Digest()"
+        },
+        {
+          "pattern": "DigestUtils.getSha1Digest()"
+        },
+        {
+          "pattern": "org.apache.commons.codec.digest.DigestUtils.md5(...)"
+        },
+        {
+          "pattern": "org.apache.commons.codec.digest.DigestUtils.md5Hex(...)"
+        },
+        {
+          "pattern": "org.apache.commons.codec.digest.DigestUtils.sha1(...)"
+        },
+        {
+          "pattern": "org.apache.commons.codec.digest.DigestUtils.sha1Hex(...)"
+        },
+        {
+          "pattern": "org.apache.commons.codec.digest.DigestUtils.getMd5Digest()"
+        },
+        {
+          "pattern": "org.apache.commons.codec.digest.DigestUtils.getSha1Digest()"
+        }
+      ]
+    },
+    {
+      "id": "dt074.java.weak-cipher",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Sử dụng thuật toán hoặc chế độ mã hóa yếu (DES/RC2/RC4/ECB)",
+      "metadata": {
+        "cwe": "CWE-327",
+        "title_vi": "Sử dụng thuật toán hoặc chế độ mã hóa yếu (DES/RC2/RC4/ECB)",
+        "advice_vi": "Loại bỏ DES, 3DES, RC2, RC4, Blowfish và chế độ AES/ECB; chuyển sang mã hóa có xác thực AES/GCM/NoPadding kèm nonce ngẫu nhiên 12 byte.",
+        "fix_before": "Cipher c = Cipher.getInstance(\"DES/CBC/PKCS5Padding\");",
+        "fix_after": "Cipher c = Cipher.getInstance(\"AES/GCM/NoPadding\");\nc.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, nonce));",
+        "authorship": "DT074 project rule v2; Semgrep CE engine"
+      },
+      "pattern-either": [
+        {
+          "patterns": [
+            {
+              "pattern": "Cipher.getInstance($ALGO, ...)"
+            },
+            {
+              "metavariable-regex": {
+                "metavariable": "$ALGO",
+                "regex": "(?i)^[\"\\'](DES($|/)|DESede($|/)|3DES($|/)|RC2($|/)|RC4($|/)|ARCFOUR($|/)|Blowfish($|/)|AES$|AES/ECB/|PBEWithMD5|PBEWithSHA1)"
+              }
+            }
+          ]
+        },
+        {
+          "patterns": [
+            {
+              "pattern": "javax.crypto.Cipher.getInstance($ALGO, ...)"
+            },
+            {
+              "metavariable-regex": {
+                "metavariable": "$ALGO",
+                "regex": "(?i)^[\"\\'](DES($|/)|DESede($|/)|3DES($|/)|RC2($|/)|RC4($|/)|ARCFOUR($|/)|Blowfish($|/)|AES$|AES/ECB/|PBEWithMD5|PBEWithSHA1)"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,860 @@
+{
+  "version": "1.181.0",
+  "results": [
+    {
+      "check_id": "localization.dt074.java.ldap-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01000.java",
+      "start": {
+        "line": 50,
+        "col": 22,
+        "offset": 1759
+      },
+      "end": {
+        "line": 50,
+        "col": 25,
+        "offset": 1762
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+        "metadata": {
+          "cwe": "CWE-90",
+          "title_vi": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+          "advice_vi": "Dùng tham số bộ lọc LDAP hoặc escape đúng ngữ cảnh thay vì ghép chuỗi.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.xss",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01196.java",
+      "start": {
+        "line": 54,
+        "col": 32,
+        "offset": 1762
+      },
+      "end": {
+        "line": 54,
+        "col": 49,
+        "offset": 1779
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài được ghi vào phản hồi HTML",
+        "metadata": {
+          "cwe": "CWE-79",
+          "title_vi": "Dữ liệu bên ngoài được ghi vào phản hồi HTML",
+          "advice_vi": "Mã hóa dữ liệu theo ngữ cảnh HTML trước khi ghi vào phản hồi; thiết lập Content-Type phù hợp.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest06464.java",
+      "start": {
+        "line": 53,
+        "col": 67,
+        "offset": 1914
+      },
+      "end": {
+        "line": 53,
+        "col": 70,
+        "offset": 1917
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.command-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08253.java",
+      "start": {
+        "line": 63,
+        "col": 23,
+        "offset": 2017
+      },
+      "end": {
+        "line": 63,
+        "col": 27,
+        "offset": 2021
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+        "metadata": {
+          "cwe": "CWE-78",
+          "title_vi": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+          "advice_vi": "Tránh đưa đầu vào vào lệnh shell. Dùng lệnh cố định và danh sách tham số được kiểm soát.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.command-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08261.java",
+      "start": {
+        "line": 52,
+        "col": 23,
+        "offset": 1794
+      },
+      "end": {
+        "line": 52,
+        "col": 26,
+        "offset": 1797
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+        "metadata": {
+          "cwe": "CWE-78",
+          "title_vi": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+          "advice_vi": "Tránh đưa đầu vào vào lệnh shell. Dùng lệnh cố định và danh sách tham số được kiểm soát.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08366.java",
+      "start": {
+        "line": 50,
+        "col": 67,
+        "offset": 1838
+      },
+      "end": {
+        "line": 50,
+        "col": 70,
+        "offset": 1841
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08437.java",
+      "start": {
+        "line": 50,
+        "col": 41,
+        "offset": 1827
+      },
+      "end": {
+        "line": 50,
+        "col": 44,
+        "offset": 1830
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10227.java",
+      "start": {
+        "line": 50,
+        "col": 72,
+        "offset": 1865
+      },
+      "end": {
+        "line": 50,
+        "col": 75,
+        "offset": 1868
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10252.java",
+      "start": {
+        "line": 50,
+        "col": 72,
+        "offset": 1865
+      },
+      "end": {
+        "line": 50,
+        "col": 75,
+        "offset": 1868
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13463.java",
+      "start": {
+        "line": 50,
+        "col": 23,
+        "offset": 1815
+      },
+      "end": {
+        "line": 50,
+        "col": 26,
+        "offset": 1818
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.xpath-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13504.java",
+      "start": {
+        "line": 49,
+        "col": 16,
+        "offset": 1748
+      },
+      "end": {
+        "line": 49,
+        "col": 19,
+        "offset": 1751
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+        "metadata": {
+          "cwe": "CWE-643",
+          "title_vi": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+          "advice_vi": "Dùng biến XPath và bộ phân giải biến; tránh ghép đầu vào vào biểu thức.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.xpath-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13506.java",
+      "start": {
+        "line": 49,
+        "col": 16,
+        "offset": 1748
+      },
+      "end": {
+        "line": 49,
+        "col": 19,
+        "offset": 1751
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+        "metadata": {
+          "cwe": "CWE-643",
+          "title_vi": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+          "advice_vi": "Dùng biến XPath và bộ phân giải biến; tránh ghép đầu vào vào biểu thức.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.ldap-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14838.java",
+      "start": {
+        "line": 48,
+        "col": 22,
+        "offset": 1710
+      },
+      "end": {
+        "line": 48,
+        "col": 25,
+        "offset": 1713
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+        "metadata": {
+          "cwe": "CWE-90",
+          "title_vi": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+          "advice_vi": "Dùng tham số bộ lọc LDAP hoặc escape đúng ngữ cảnh thay vì ghép chuỗi.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.ldap-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14840.java",
+      "start": {
+        "line": 48,
+        "col": 22,
+        "offset": 1710
+      },
+      "end": {
+        "line": 48,
+        "col": 25,
+        "offset": 1713
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+        "metadata": {
+          "cwe": "CWE-90",
+          "title_vi": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+          "advice_vi": "Dùng tham số bộ lọc LDAP hoặc escape đúng ngữ cảnh thay vì ghép chuỗi.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.ldap-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14918.java",
+      "start": {
+        "line": 48,
+        "col": 23,
+        "offset": 1726
+      },
+      "end": {
+        "line": 48,
+        "col": 26,
+        "offset": 1729
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+        "metadata": {
+          "cwe": "CWE-90",
+          "title_vi": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+          "advice_vi": "Dùng tham số bộ lọc LDAP hoặc escape đúng ngữ cảnh thay vì ghép chuỗi.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.xss",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15030.java",
+      "start": {
+        "line": 46,
+        "col": 32,
+        "offset": 1619
+      },
+      "end": {
+        "line": 46,
+        "col": 35,
+        "offset": 1622
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài được ghi vào phản hồi HTML",
+        "metadata": {
+          "cwe": "CWE-79",
+          "title_vi": "Dữ liệu bên ngoài được ghi vào phản hồi HTML",
+          "advice_vi": "Mã hóa dữ liệu theo ngữ cảnh HTML trước khi ghi vào phản hồi; thiết lập Content-Type phù hợp.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15336.java",
+      "start": {
+        "line": 50,
+        "col": 52,
+        "offset": 1832
+      },
+      "end": {
+        "line": 50,
+        "col": 55,
+        "offset": 1835
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15337.java",
+      "start": {
+        "line": 50,
+        "col": 52,
+        "offset": 1832
+      },
+      "end": {
+        "line": 50,
+        "col": 55,
+        "offset": 1835
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.command-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17074.java",
+      "start": {
+        "line": 52,
+        "col": 23,
+        "offset": 1786
+      },
+      "end": {
+        "line": 52,
+        "col": 26,
+        "offset": 1789
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+        "metadata": {
+          "cwe": "CWE-78",
+          "title_vi": "Dữ liệu bên ngoài đi vào lệnh hệ thống",
+          "advice_vi": "Tránh đưa đầu vào vào lệnh shell. Dùng lệnh cố định và danh sách tham số được kiểm soát.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.ldap-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19188.java",
+      "start": {
+        "line": 52,
+        "col": 22,
+        "offset": 1835
+      },
+      "end": {
+        "line": 52,
+        "col": 25,
+        "offset": 1838
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+        "metadata": {
+          "cwe": "CWE-90",
+          "title_vi": "Dữ liệu bên ngoài đi vào bộ lọc LDAP",
+          "advice_vi": "Dùng tham số bộ lọc LDAP hoặc escape đúng ngữ cảnh thay vì ghép chuỗi.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.sql-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19720.java",
+      "start": {
+        "line": 54,
+        "col": 23,
+        "offset": 1929
+      },
+      "end": {
+        "line": 54,
+        "col": 26,
+        "offset": 1932
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào câu SQL",
+        "metadata": {
+          "cwe": "CWE-89",
+          "title_vi": "Dữ liệu bên ngoài đi vào câu SQL",
+          "advice_vi": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "localization.dt074.java.xpath-injection",
+      "path": "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19770.java",
+      "start": {
+        "line": 53,
+        "col": 16,
+        "offset": 1862
+      },
+      "end": {
+        "line": 53,
+        "col": 19,
+        "offset": 1865
+      },
+      "extra": {
+        "message": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+        "metadata": {
+          "cwe": "CWE-643",
+          "title_vi": "Dữ liệu bên ngoài đi vào biểu thức XPath",
+          "advice_vi": "Dùng biến XPath và bộ phân giải biến; tránh ghép đầu vào vào biểu thức.",
+          "authorship": "DT074 project rule; Semgrep CE engine"
+        },
+        "severity": "WARNING",
+        "fingerprint": "requires login",
+        "lines": "requires login",
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    }
+  ],
+  "errors": [],
+  "paths": {
+    "scanned": [
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00366.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00466.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00517.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00633.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00634.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00714.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00721.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest00932.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01000.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01196.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01470.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01590.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01635.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01650.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01684.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01712.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01878.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01898.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02222.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02256.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02279.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02351.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02360.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02820.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02870.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest02902.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest03079.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest03085.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest03480.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest03653.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04063.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04217.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04281.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04285.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04355.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04490.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04651.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04731.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest04822.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest05316.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest05340.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest05464.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest05519.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest05959.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest06033.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest06464.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest06709.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest06755.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest06972.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest07123.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest07248.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest07271.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest07416.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest07819.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest07868.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest07985.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08253.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08261.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08366.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08437.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08481.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09007.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09082.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09084.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09111.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09139.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09627.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09730.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09740.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09746.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09752.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09921.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest09969.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10227.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10252.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10477.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10484.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10962.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10971.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10978.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11028.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11236.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11351.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11595.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11602.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11649.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11697.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest11986.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest12419.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest12439.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest12497.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest12568.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest12939.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest12978.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13026.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13035.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13048.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13163.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13463.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13504.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13506.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13695.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13701.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13703.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14018.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14233.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14293.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14829.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14838.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14840.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14918.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14956.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14968.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14975.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15030.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15336.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15337.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15430.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15433.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15493.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15630.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15806.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15894.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest16639.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest16703.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest16785.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17031.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17074.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17275.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17283.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17412.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17414.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17648.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17694.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17942.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18000.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18029.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18101.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18105.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18189.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18268.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18533.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18558.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18605.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18699.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest18711.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19117.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19128.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19188.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19313.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19720.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19770.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest20091.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest20438.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest20461.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest20543.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest20547.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest20669.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest21029.java",
+      "C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest21030.java"
+    ]
+  },
+  "time": {
+    "rules": [],
+    "rules_parse_time": 0.0497286319732666,
+    "profiling_times": {
+      "config_time": 0.1225118637084961,
+      "core_time": 2.69993257522583,
+      "ignores_time": 8.630752563476562e-05,
+      "total_time": 2.83762264251709
+    },
+    "parsing_time": {
+      "total_time": 0.21106290817260742,
+      "per_file_time": {
+        "mean": 0.0009257145095289799,
+        "std_dev": 8.128813183651957e-06
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.0,
+        "count_ratio": 0.0
+      },
+      "very_slow_files": []
+    },
+    "scanning_time": {
+      "total_time": 2.3151731491088867,
+      "per_file_time": {
+        "mean": 0.014469832181930544,
+        "std_dev": 7.69695759819555e-05
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.0,
+        "count_ratio": 0.0
+      },
+      "very_slow_files": []
+    },
+    "matching_time": {
+      "total_time": 0.16647601127624512,
+      "per_file_and_rule_time": {
+        "mean": 0.0007301579441940575,
+        "std_dev": 6.848390177132044e-06
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.0,
+        "count_ratio": 0.0
+      },
+      "very_slow_rules_on_files": []
+    },
+    "tainting_time": {
+      "total_time": 0.08452105522155762,
+      "per_def_and_rule_time": {
+        "mean": 8.677726408784149e-05,
+        "std_dev": 9.493454636280663e-07
+      },
+      "very_slow_stats": {
+        "time_ratio": 0.0,
+        "count_ratio": 0.0
+      },
+      "very_slow_rules_on_defs": []
+    },
+    "fixpoint_timeouts": [],
+    "prefiltering": {
+      "project_level_time": 0.0,
+      "file_level_time": 0.0,
+      "rules_with_project_prefilters_ratio": 0.0,
+      "rules_with_file_prefilters_ratio": 1.0,
+      "rules_selected_ratio": 0.178125,
+      "rules_matched_ratio": 0.178125
+    },
+    "targets": [],
+    "total_bytes": 0,
+    "max_memory_bytes": 120440896
+  },
+  "engine_requested": "OSS",
+  "skipped_rules": [],
+  "profiling_results": [],
+  "text_traces": "                    \n                    \n┌──────────────────┐\n│ 22 Code Findings │\n└──────────────────┘\n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01000.java\n    ❯❱ localization.dt074.java.ldap-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào bộ lọc LDAP\n                                              \n           50┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           45┆ String bar = org.apache.commons.lang.StringEscapeUtils.escapeHtml(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest01196.java\n    ❯❱ localization.dt074.java.xss\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài được ghi vào phản hồi HTML\n                                                      \n           54┆ response.getWriter().println(bar.toCharArray());\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           50┆ bar = (7*42) - i > 200 ? \"This should never happen\" : param;\n    \n    \n                This is how taint reaches the sink:\n    \n           54┆ response.getWriter().println(bar.toCharArray());\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest06464.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           53┆ java.sql.CallableStatement statement = connection.prepareCall( sql,\n               java.sql.ResultSet.TYPE_FORWARD_ONLY,                              \n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getQueryString();\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getQueryString();\n    \n           45┆ StringBuilder sbxyz33378 = new StringBuilder(param);\n    \n           46┆ String bar = sbxyz33378.append(\"_SafeStuff\").toString();\n    \n           49┆ String sql = \"{call verifyUserPassword('foo','\"+bar+\"')}\";\n    \n    \n                This is how taint reaches the sink:\n    \n           53┆ java.sql.CallableStatement statement = connection.prepareCall( sql,\n               java.sql.ResultSet.TYPE_FORWARD_ONLY,                              \n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08253.java\n    ❯❱ localization.dt074.java.command-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào lệnh hệ thống\n                                                \n           63┆ Process p = r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\")));\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n           56┆ String[] args = {a1, a2, \"echo\", bar};\n    \n    \n                This is how taint reaches the sink:\n    \n           63┆ Process p = r.exec(args, argsEnv, new java.io.File(System.getProperty(\"user.dir\")));\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08261.java\n    ❯❱ localization.dt074.java.command-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào lệnh hệ thống\n                                                \n           52┆ Process p = r.exec(cmd, argsEnv, new java.io.File(System.getProperty(\"user.dir\")));\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n           46┆ String cmd = org.owasp.benchmark.helpers.Utils.getOSCommandString(\"echo\") + bar;\n    \n    \n                This is how taint reaches the sink:\n    \n           52┆ Process p = r.exec(cmd, argsEnv, new java.io.File(System.getProperty(\"user.dir\")));\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08366.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           50┆ java.sql.CallableStatement statement = connection.prepareCall( sql,\n               java.sql.ResultSet.TYPE_FORWARD_ONLY,                              \n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n           46┆ String sql = \"{call verifyUserPassword('foo','\"+bar+\"')}\";\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ java.sql.CallableStatement statement = connection.prepareCall( sql,\n               java.sql.ResultSet.TYPE_FORWARD_ONLY,                              \n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest08437.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           50┆ int count = statement.executeUpdate( sql, java.sql.Statement.RETURN_GENERATED_KEYS );\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n           46┆ String sql = \"UPDATE USERS SET PASSWORD='\" + bar + \"' WHERE USERNAME='foo'\";\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ int count = statement.executeUpdate( sql, java.sql.Statement.RETURN_GENERATED_KEYS );\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10227.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           50┆ java.sql.PreparedStatement statement = connection.prepareStatement( sql,\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getParameter(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getParameter(\"foo\");\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n           46┆ String sql = \"SELECT * from USERS where USERNAME=? and PASSWORD='\"+ bar +\"'\";\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ java.sql.PreparedStatement statement = connection.prepareStatement( sql,\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest10252.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           50┆ java.sql.PreparedStatement statement = connection.prepareStatement( sql, new String[]\n               {\"Column1\",\"Column2\"} );                                                             \n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getParameter(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getParameter(\"foo\");\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n           46┆ String sql = \"SELECT * from USERS where USERNAME=? and PASSWORD='\"+ bar +\"'\";\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ java.sql.PreparedStatement statement = connection.prepareStatement( sql, new String[]\n               {\"Column1\",\"Column2\"} );                                                             \n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13463.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           50┆ statement.execute( sql, new String[] { \"username\", \"password\" } );\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getQueryString();\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getQueryString();\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n           46┆ String sql = \"SELECT * from USERS where USERNAME='foo' and PASSWORD='\"+ bar +\"'\";\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ statement.execute( sql, new String[] { \"username\", \"password\" } );\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13504.java\n    ❯❱ localization.dt074.java.xpath-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào biểu thức XPath\n                                                  \n           49┆ xp.evaluate(bar, \"SpecifiedContext\");\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getQueryString();\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getQueryString();\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           49┆ xp.evaluate(bar, \"SpecifiedContext\");\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest13506.java\n    ❯❱ localization.dt074.java.xpath-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào biểu thức XPath\n                                                  \n           49┆ xp.evaluate(bar, \"SpecifiedContext\");\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getQueryString();\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getQueryString();\n    \n           44┆ String bar = new Test().doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           49┆ xp.evaluate(bar, \"SpecifiedContext\");\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14838.java\n    ❯❱ localization.dt074.java.ldap-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào bộ lọc LDAP\n                                              \n           48┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           48┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14840.java\n    ❯❱ localization.dt074.java.ldap-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào bộ lọc LDAP\n                                              \n           48┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           48┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest14918.java\n    ❯❱ localization.dt074.java.ldap-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào bộ lọc LDAP\n                                              \n           48┆ idc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           48┆ idc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15030.java\n    ❯❱ localization.dt074.java.xss\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài được ghi vào phản hồi HTML\n                                                      \n           46┆ response.getWriter().println(bar);\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           46┆ response.getWriter().println(bar);\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15336.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           50┆ java.sql.ResultSet rs = statement.executeQuery( sql );\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = doSomething(param);\n    \n           46┆ String sql = \"SELECT * from USERS where USERNAME='foo' and PASSWORD='\"+ bar +\"'\";\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ java.sql.ResultSet rs = statement.executeQuery( sql );\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest15337.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           50┆ java.sql.ResultSet rs = statement.executeQuery( sql );\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getHeader(\"foo\");\n    \n           44┆ String bar = doSomething(param);\n    \n           46┆ String sql = \"SELECT * from USERS where USERNAME='foo' and PASSWORD='\"+ bar +\"'\";\n    \n    \n                This is how taint reaches the sink:\n    \n           50┆ java.sql.ResultSet rs = statement.executeQuery( sql );\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest17074.java\n    ❯❱ localization.dt074.java.command-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào lệnh hệ thống\n                                                \n           52┆ Process p = r.exec(cmd, argsEnv);\n    \n    \n          Taint comes from:\n    \n           42┆ String param = request.getParameter(\"foo\");\n    \n    \n          Taint flows through these intermediate variables:\n    \n           42┆ String param = request.getParameter(\"foo\");\n    \n           44┆ String bar = doSomething(param);\n    \n           46┆ String cmd = org.owasp.benchmark.helpers.Utils.getOSCommandString(\"echo\") + bar;\n    \n    \n                This is how taint reaches the sink:\n    \n           52┆ Process p = r.exec(cmd, argsEnv);\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19188.java\n    ❯❱ localization.dt074.java.ldap-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào bộ lọc LDAP\n                                              \n           52┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n    \n          Taint comes from:\n    \n           45┆ param = request.getParameterValues(\"foo\")[0];\n    \n    \n          Taint flows through these intermediate variables:\n    \n           45┆ param = request.getParameterValues(\"foo\")[0];\n    \n           48┆ String bar = doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           52┆ dc.search(\"name\", bar, new javax.naming.directory.SearchControls());\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19720.java\n    ❯❱ localization.dt074.java.sql-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào câu SQL\n                                          \n           54┆ statement.execute( sql, new int[] { 1, 2 } );\n    \n    \n          Taint comes from:\n    \n           45┆ param = request.getParameterValues(\"foo\")[0];\n    \n    \n          Taint flows through these intermediate variables:\n    \n           45┆ param = request.getParameterValues(\"foo\")[0];\n    \n           48┆ String bar = doSomething(param);\n    \n           50┆ String sql = \"SELECT * from USERS where USERNAME='foo' and PASSWORD='\"+ bar +\"'\";\n    \n    \n                This is how taint reaches the sink:\n    \n           54┆ statement.execute( sql, new int[] { 1, 2 } );\n    \n                                                                                         \n    C:\\Users\\CONGNG~1\\AppData\\Local\\Temp\\dt074-benchmark-vfqgju9z\\BenchmarkTest19770.java\n    ❯❱ localization.dt074.java.xpath-injection\n          ❰❰ Blocking ❱❱\n          Dữ liệu bên ngoài đi vào biểu thức XPath\n                                                  \n           53┆ xp.evaluate(bar, \"SpecifiedContext\");\n    \n    \n          Taint comes from:\n    \n           45┆ param = request.getParameterValues(\"foo\")[0];\n    \n    \n          Taint flows through these intermediate variables:\n    \n           45┆ param = request.getParameterValues(\"foo\")[0];\n    \n           48┆ String bar = doSomething(param);\n    \n    \n                This is how taint reaches the sink:\n    \n           53┆ xp.evaluate(bar, \"SpecifiedContext\");\n    \n\n"
+}

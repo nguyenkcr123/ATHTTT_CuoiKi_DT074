@@ -1,0 +1,70 @@
+name: DT074 Security Gate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-gate:
+    name: security-gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out gate implementation and policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.workflow_sha }}
+          path: gate
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/security_gate.py
+            security_gate/policy.json
+            security_gate/python_rules.json
+            localization/rules.json
+            localization/requirements.txt
+          sparse-checkout-cone-mode: false
+
+      - name: Check out revision to scan
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: target
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install Semgrep and Trivy
+        env:
+          TRIVY_VERSION: '0.77.0'
+          TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+        run: |
+          python -m pip install -r gate/localization/requirements.txt
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/${archive}" \
+            --output "$RUNNER_TEMP/$archive"
+          printf '%s  %s\n' "$TRIVY_SHA256" "$RUNNER_TEMP/$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/dt074-bin"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/dt074-bin" trivy
+          echo "$RUNNER_TEMP/dt074-bin" >> "$GITHUB_PATH"
+
+      - name: Run security gate
+        run: python -B gate/scripts/security_gate.py target --dt074-layout --output "$RUNNER_TEMP/dt074-evidence"
+
+      - name: Upload gate evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dt074-security-gate
+          path: |
+            ${{ runner.temp }}/dt074-evidence/gate.json
+            ${{ runner.temp }}/dt074-evidence/sbom.cdx.json
+          if-no-files-found: warn

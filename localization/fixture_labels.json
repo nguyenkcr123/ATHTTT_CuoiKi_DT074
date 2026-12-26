@@ -1,0 +1,154 @@
+[
+  {
+    "name": "sql_unsafe.java",
+    "expected": [
+      {
+        "rule": "sql-injection",
+        "line": 4,
+        "source_line": 3
+      }
+    ]
+  },
+  {
+    "name": "sql_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "cmd_unsafe.java",
+    "expected": [
+      {
+        "rule": "command-injection",
+        "line": 4,
+        "source_line": 3
+      }
+    ]
+  },
+  {
+    "name": "cmd_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "path_unsafe.java",
+    "expected": [
+      {
+        "rule": "path-traversal",
+        "line": 4,
+        "source_line": 3
+      }
+    ]
+  },
+  {
+    "name": "path_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "xss_unsafe.java",
+    "expected": [
+      {
+        "rule": "xss",
+        "line": 4,
+        "source_line": 3
+      }
+    ]
+  },
+  {
+    "name": "xss_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "ldap_unsafe.java",
+    "expected": [
+      {
+        "rule": "ldap-injection",
+        "line": 4,
+        "source_line": 3
+      }
+    ]
+  },
+  {
+    "name": "ldap_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "xpath_unsafe.java",
+    "expected": [
+      {
+        "rule": "xpath-injection",
+        "line": 4,
+        "source_line": 3
+      }
+    ]
+  },
+  {
+    "name": "xpath_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "hash_unsafe.java",
+    "expected": [
+      {
+        "rule": "weak-hash",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "name": "hash_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "cipher_unsafe.java",
+    "expected": [
+      {
+        "rule": "weak-cipher",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "name": "cipher_fixed.java",
+    "expected": []
+  },
+  {
+    "name": "overwrite.java",
+    "expected": []
+  },
+  {
+    "name": "source_only.java",
+    "expected": []
+  },
+  {
+    "name": "comment_only.java",
+    "expected": []
+  },
+  {
+    "name": "unrelated_source.java",
+    "expected": [
+      {
+        "rule": "sql-injection",
+        "line": 5,
+        "source_line": 4
+      }
+    ]
+  },
+  {
+    "name": "multiline_sql.java",
+    "expected": [
+      {
+        "rule": "sql-injection",
+        "line": 5,
+        "source_line": 3
+      }
+    ]
+  },
+  {
+    "name": "unicode_sql.java",
+    "expected": [
+      {
+        "rule": "sql-injection",
+        "line": 5,
+        "source_line": 4
+      }
+    ]
+  }
+]

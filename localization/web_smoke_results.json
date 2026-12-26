@@ -1,0 +1,145 @@
+{
+  "sql": {
+    "file": "SqlInjection.java",
+    "configuration": "Frozen three-seed ensembles; same training split",
+    "selective_used_cnn": false,
+    "results": [
+      {
+        "model": "TF-IDF + Logistic Regression",
+        "key": "token_lr",
+        "score": 0.9441484890026465,
+        "threshold": 0.5149999999999999,
+        "predicted_vulnerable": true
+      },
+      {
+        "model": "Character TF-IDF + Linear SVM",
+        "key": "character_svm",
+        "score": 0.8548202055739565,
+        "threshold": 0.48499999999999993,
+        "predicted_vulnerable": true
+      },
+      {
+        "model": "TextCNN (adapted baseline)",
+        "key": "textcnn_paper_adaptation",
+        "score": 0.7673712372779846,
+        "threshold": 0.49999999999999994,
+        "predicted_vulnerable": true
+      },
+      {
+        "model": "DT074-SelectiveCNN (proposed)",
+        "key": "selective",
+        "score": 1.0,
+        "threshold": 0.49999999999999994,
+        "predicted_vulnerable": true
+      }
+    ],
+    "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+    "localization": {
+      "engine": "Semgrep Community Edition",
+      "version": "1.181.0",
+      "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+      "status": "complete",
+      "findings": [
+        {
+          "rule": "sql-injection",
+          "line": 8,
+          "end_line": 8,
+          "column": 32,
+          "end_column": 37,
+          "title": "Dữ liệu bên ngoài đi vào câu SQL",
+          "cwe": "CWE-89",
+          "advice": "Dùng PreparedStatement với dấu ? và setString/setInt; không ghép đầu vào vào câu SQL.",
+          "evidence": [
+            {
+              "role": "source",
+              "line": 6,
+              "code": "        String user = request.getParameter(\"user\");"
+            },
+            {
+              "role": "flow",
+              "line": 6,
+              "code": "        String user = request.getParameter(\"user\");"
+            },
+            {
+              "role": "flow",
+              "line": 7,
+              "code": "        String query = \"SELECT * FROM users WHERE name = '\" + user + \"'\";"
+            },
+            {
+              "role": "sink",
+              "line": 8,
+              "code": "        statement.executeQuery(query);"
+            }
+          ],
+          "has_flow_trace": true,
+          "context": [
+            {
+              "line": 7,
+              "code": "        String query = \"SELECT * FROM users WHERE name = '\" + user + \"'\";",
+              "marked": false
+            },
+            {
+              "line": 8,
+              "code": "        statement.executeQuery(query);",
+              "marked": true
+            },
+            {
+              "line": 9,
+              "code": "    }",
+              "marked": false
+            }
+          ]
+        }
+      ],
+      "total_findings": 1,
+      "errors": [],
+      "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+    }
+  },
+  "fixed": {
+    "file": "SqlFixed.java",
+    "configuration": "Frozen three-seed ensembles; same training split",
+    "selective_used_cnn": false,
+    "results": [
+      {
+        "model": "TF-IDF + Logistic Regression",
+        "key": "token_lr",
+        "score": 0.8013667597628197,
+        "threshold": 0.5149999999999999,
+        "predicted_vulnerable": true
+      },
+      {
+        "model": "Character TF-IDF + Linear SVM",
+        "key": "character_svm",
+        "score": 0.6484162890788062,
+        "threshold": 0.48499999999999993,
+        "predicted_vulnerable": true
+      },
+      {
+        "model": "TextCNN (adapted baseline)",
+        "key": "textcnn_paper_adaptation",
+        "score": 0.729475329319636,
+        "threshold": 0.49999999999999994,
+        "predicted_vulnerable": true
+      },
+      {
+        "model": "DT074-SelectiveCNN (proposed)",
+        "key": "selective",
+        "score": 1.0,
+        "threshold": 0.49999999999999994,
+        "predicted_vulnerable": true
+      }
+    ],
+    "note": "Scores are uncalibrated and not comparable probabilities across models. No ground-truth label is assumed. No latency benchmark is performed.",
+    "localization": {
+      "engine": "Semgrep Community Edition",
+      "version": "1.181.0",
+      "rules_sha256": "9e3462167041618c9afcade8e1caa7ab32981f01618337fd3c859b49a8319f0a",
+      "status": "complete",
+      "findings": [],
+      "total_findings": 0,
+      "errors": [],
+      "scope": "Định vị bằng Semgrep và quy tắc DT074; độc lập với dự đoán SelectiveCNN. Phát hiện tĩnh cần được kiểm tra theo ngữ cảnh."
+    }
+  }
+}
