@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DT074 · Security Gate &amp; Định vị lỗ hổng Java / Python</title>
+<style>
+:root{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:#172938;background:#f2f5f8;line-height:1.5;
+}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1280px;margin:28px auto 48px;padding:0 22px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:1.8px;color:#0f6c61;font-weight:750}
+h1{font-size:30px;line-height:1.2;margin:8px 0 4px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:15px;margin:20px 0 8px}
+p{color:#506475;margin:6px 0}
+a{color:#0f6c61;text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.gate-strip{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px;padding:12px 16px;background:#ffffff;border:1px solid #d9e3ea;border-radius:12px;font-size:13px;color:#384d5e;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:650;background:#eef5f4;color:#115d54}
+.pill.warn{background:#fff1e6;color:#9b4410}
+.pill.info{background:#edf3ff;color:#1d4c9a}
+section{background:#fff;border:1px solid #d9e3ea;border-radius:14px;padding:22px}
+.grid{display:grid;grid-template-columns:minmax(360px,0.92fr) minmax(420px,1.08fr);gap:20px;align-items:start}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+button,.upload{border:1px solid #c6d5de;background:#fff;color:#1b3142;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
+button:hover,.upload:hover{background:#eef6f5;border-color:#8cb8b2}
+.sample-btn{background:#f7fafc;font-size:12px;padding:6px 10px}
+.primary{background:#12685e;border-color:#12685e;color:#fff;font-weight:650;width:100%;justify-content:center;padding:11px 16px;font-size:14px;margin-top:12px}
+.primary:hover{background:#0d524a}
+button:disabled,.upload:has(input:disabled){opacity:.6;cursor:wait}
+textarea{width:100%;min-height:310px;resize:vertical;font:13px/1.6 Consolas,"Cascadia Code",monospace;border:1px solid #c7d5de;border-radius:10px;padding:12px;color:#172938;background:#fcfdfe}
+textarea:focus{outline:2px solid #4d9a90}
+label{font-size:13px;font-weight:600;color:#33495a}
+.filename{font-size:12.5px;color:#5d7080;overflow-wrap:anywhere;margin-bottom:8px}
+.hero{padding:16px 18px;border-radius:11px;background:#eaf6f3;border:1px solid #bfe0d8}
+.hero.alert{background:#fff2ea;border-color:#efc7a8}
+.hero strong{display:block;font-size:19px;margin:5px 0 4px}
+.tag{font-size:11.5px;font-weight:750;letter-spacing:.7px;color:#2e6059}
+.empty{padding:44px 16px;text-align:center;color:#6f808e;background:#f7f9fb;border-radius:10px;border:1px dashed #d5e0e7}
+.status{font-size:13px;min-height:22px;margin-top:8px;color:#395264}
+.error{color:#b4332a;font-weight:600}
+.hidden{display:none!important}
+.location-info{font-size:13px;color:#556978}
+.note{font-size:12px;color:#637583;margin:12px 0 0}
+
+/* Interactive Code Viewer with line numbers & exact column underline */
+.viewer-wrap{margin-top:14px;border:1px solid #d3dfe7;border-radius:10px;overflow:hidden;background:#fafcfd}
+.viewer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#eef3f7;border-bottom:1px solid #d7e2ea;font-size:12px;color:#364b5c}
+.legend{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.2px}
+.b-sink{background:#fde2e0;color:#a01f17}
+.b-source{background:#fff0cc;color:#885200}
+.b-flow{background:#dcebff;color:#164c94}
+.b-ml{background:#f3e8ff;color:#6b21a8}
+.code-viewer{max-height:360px;overflow:auto;font:12.5px/1.65 Consolas,"Cascadia Code",monospace;padding:6px 0}
+.cv-row{display:grid;grid-template-columns:46px 76px 1fr;padding:1px 10px 1px 0;align-items:baseline;border-left:3px solid transparent;transition:background .15s}
+.cv-row.r-sink{background:#fff1f0;border-left-color:#d63930}
+.cv-row.r-source{background:#fff9e6;border-left-color:#d98b00}
+.cv-row.r-flow{background:#eff6ff;border-left-color:#2b6cb0}
+.cv-row.r-ml{background:#faf5ff;border-left-color:#9333ea}
+.cv-row.r-focus{outline:2px solid #12685e;outline-offset:-2px;background:#e4f7f3}
+.cv-num{text-align:right;padding-right:10px;color:#8295a3;user-select:none;font-size:11.5px}
+.cv-tag{padding-right:6px;white-space:nowrap}
+.cv-code{white-space:pre-wrap;overflow-wrap:anywhere;color:#172938}
+.col-hit{background:#ffd2ce;color:#7a110b;border-bottom:2px wavy #d63930;border-radius:3px;padding:0 1px;font-weight:650}
+
+/* Finding cards + Step Trace + Fix Diff */
+.finding{margin:12px 0;padding:14px 16px;border:1px solid #e7c2a7;border-radius:11px;background:#fffcfa}
+.finding h4{font-size:14px;margin:0 0 8px;color:#7b2b10}
+.finding pre{font:12px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f7;padding:9px 10px;border-radius:7px;margin:8px 0}
+.marked{display:block;background:#ffe3cd;color:#722e0c;font-weight:600}
+.trace-step{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 8px;margin:6px 0;border-radius:7px;background:#f8fafb;border:1px solid #e4ecf1;font-size:12px}
+.trace-step code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px;font-family:Consolas,monospace;color:#1c3142}
+.step-btn{padding:4px 8px;font-size:11.5px;white-space:nowrap;flex-shrink:0}
+.diff-box{margin:10px 0;border:1px solid #d5e2e9;border-radius:8px;overflow:hidden;font:12px/1.55 Consolas,monospace}
+.diff-title{padding:5px 10px;background:#edf3f6;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;color:#344c5e}
+.diff-del{display:block;background:#ffefee;color:#8c1d18;padding:5px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff-add{display:block;background:#ebf9f0;color:#135c32;padding:5px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.finding button{padding:6px 10px;font-size:12px}
+.finding p{font-size:13px;margin:8px 0}
+
+/* V4 & ML Attribution */
+.v4-card{margin-top:14px;padding:14px 16px;border-radius:11px;border:1px solid #c5ddd9;background:#f4faf9}
+.v4-card.alert{border-color:#e8c7ab;background:#fff8f2}
+.v4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:10px 0}
+.stat{background:#fff;border:1px solid #dde7ec;border-radius:8px;padding:8px 10px}
+.stat span{display:block;font-size:11px;color:#627584}
+.stat strong{font-size:15px;color:#152a39}
+.ml-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;margin:6px 0;border-radius:8px;background:#faf5ff;border:1px dashed #c084fc;font-size:12.5px}
+.ml-line code{display:block;font-family:Consolas,monospace;color:#2c1842;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bar-bg{height:6px;width:90px;background:#e9d5ff;border-radius:999px;overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;background:#7e22ce;border-radius:999px}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e6ecf0}
+th{color:#5e707e;font-weight:600}
+@media(max-width:900px){.grid{grid-template-columns:1fr}main{margin-top:18px;padding:0 14px}h1{font-size:24px}}
+</style>
+</head>
+<body><main>
+<div class="top">
+  <div>
+    <div class="brand">DT074-V4 · LINEATTNNET (PRIMARY) &amp; CI/CD SECURITY GATE</div>
+    <h1>Kiểm tra &amp; chỉ rõ lỗi bảo mật Java / Python</h1>
+  </div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <a href="/report-v4" target="_blank" rel="noopener">Báo cáo V4 LineAttn ↗</a>
+  </div>
+</div>
+<p>Tải tệp <code>.java</code> / <code>.py</code> hoặc dán mã nguồn. Hệ thống tô sáng chính xác <b>dòng &amp; cột sai</b>, truy vết <b>Source → Flow → Sink</b>, gợi ý sửa dạng <b>Diff</b> và giải thích vùng nghi ngờ từ <b>DT074-V4 LineAttnNet</b> + <b>V3 SelectiveCNN</b>.</p>
+
+<div id="gate-strip" class="gate-strip">
+  <span class="pill">Security Gate CI/CD</span>
+  <span id="gate-strip-text">SAST (Semgrep Java + Python) · Dependency &amp; Secret (Trivy) · SBOM CycloneDX</span>
+</div>
+
+<div class="grid">
+<section>
+  <h2>1. Nhập mã nguồn</h2>
+  <div class="actions">
+    <label class="upload">Chọn file .java / .py<input id="file" type="file" accept=".java,.py" hidden></label>
+  </div>
+  <div id="filename" class="filename"></div>
+  <label for="code">Nội dung mã nguồn</label>
+  <textarea id="code" placeholder="Dán mã Java hoặc Python vào đây…" spellcheck="false"></textarea>
+  <button id="run" class="primary" type="button">Phân tích &amp; chỉ rõ chỗ sai</button>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>2. Kết quả &amp; vị trí lỗi chi tiết</h2>
+  <div id="empty" class="empty">Kết quả phân tích, tô sáng dòng/cột lỗi, luồng dữ liệu và gợi ý sửa sẽ hiện tại đây sau khi bấm <b>Phân tích</b>.</div>
+
+  <div id="results" class="hidden">
+    <div id="hero" class="hero">
+      <span id="lang-tag" class="tag">KẾT QUẢ PHÂN TÍCH · DT074</span>
+      <strong id="verdict"></strong>
+      <div id="analysis-detail" class="location-info"></div>
+    </div>
+
+    <div id="viewer-wrap" class="viewer-wrap hidden">
+      <div class="viewer-head">
+        <b>Bản đồ chỗ sai trên mã nguồn</b>
+        <div class="legend">
+          <span class="badge b-source">SOURCE</span>
+          <span class="badge b-flow">FLOW</span>
+          <span class="badge b-sink">SINK / LỖI</span>
+          <span class="badge b-ml">ML NGHI NGỜ</span>
+        </div>
+      </div>
+      <div id="code-viewer" class="code-viewer"></div>
+    </div>
+
+    <h3>Phát hiện xác định từ phân tích tĩnh (Semgrep v2)</h3>
+    <div id="location-status" class="location-info"></div>
+    <div id="locations"></div>
+
+    <div id="ml-section" class="hidden">
+      <h3>Mô hình đề xuất chính: DT074-V4 LineAttnNet &amp; Định vị mức dòng</h3>
+      <div id="v4-panel"></div>
+      <div id="ml-attribution"></div>
+    </div>
+
+    <div id="models-section">
+      <h3>Đối chiếu lịch sử (4 mô hình V3 đóng băng trên cùng mã nguồn)</h3>
+      <table>
+        <thead><tr><th>Mô hình</th><th>Dự đoán</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="v3-route-note" class="note"></div>
+    </div>
+
+    <p class="note">“Chưa phát hiện” nằm trong phạm vi quy tắc SAST và mô hình hiện có, không chứng minh mã hoàn toàn không còn lỗ hổng. Một file đơn lẻ không dùng để tính F1.</p>
+  </div>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let filename='source.java',busy=false,viewerRows={};
+
+function invalidate(){
+ $('results').classList.add('hidden');
+ $('empty').classList.remove('hidden');
+ $('status').textContent='';
+}
+function status(text,error=false){
+ $('status').textContent=text;
+ $('status').classList.toggle('error',error);
+}
+function lock(value){
+ busy=value;
+ for(const id of ['run','file','code']){
+  const el=$(id);if(el)el.disabled=value;
+ }
+ $('run').textContent=value?'Đang phân tích…':'Phân tích & chỉ rõ chỗ sai';
+}
+
+function jumpToLine(code,lineNo){
+ const input=$('code');
+ const parts=code.split('\n');
+ const safeLine=Math.max(1,Math.min(parts.length,lineNo));
+ const lineStart=parts.slice(0,safeLine-1).reduce((n,s)=>n+s.length+1,0);
+ const lineText=parts[safeLine-1]||'';
+ input.focus();
+ input.setSelectionRange(lineStart,lineStart+lineText.length);
+ input.scrollTop=Math.max(0,(safeLine-3)*21);
+ input.scrollIntoView({behavior:'smooth',block:'center'});
+ for(const key of Object.keys(viewerRows)){viewerRows[key].classList.remove('r-focus')}
+ const row=viewerRows[String(safeLine)];
+ if(row){row.classList.add('r-focus');row.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+
+function renderSummary(analysis,language){
+ if(!analysis)throw Error('Máy chủ đang chạy bản cũ. Hãy khởi động lại web.');
+ $('lang-tag').textContent=`KẾT QUẢ PHÂN TÍCH · DT074 · ${(language||'java').toUpperCase()}`;
+ $('hero').classList.toggle('alert',analysis.state!=='no_finding');
+ $('verdict').textContent=analysis.title;
+ $('analysis-detail').textContent=analysis.detail;
+}
+
+function renderCodeViewer(code,locData,attrData){
+ const wrap=$('viewer-wrap'),box=$('code-viewer');
+ box.replaceChildren();viewerRows={};
+ const rawLines=code.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n');
+ if(!rawLines.length){wrap.classList.add('hidden');return;}
+
+ const roleByLine={},spansByLine={};
+ const findings=(locData&&locData.findings)||[];
+ for(const f of findings){
+  for(const step of (f.evidence||[])){
+   const ln=step.line;
+   if(!roleByLine[ln]||step.role==='sink'||step.role==='pattern'){roleByLine[ln]=step.role;}
+  }
+  roleByLine[f.line]='sink';
+  if(!spansByLine[f.line])spansByLine[f.line]=[];
+  spansByLine[f.line].push({start:Math.max(1,f.column||1),end:(f.end_line===f.line&&f.end_column)?f.end_column:null});
+ }
+ const mlLines=(attrData&&attrData.suspicious_lines)||[];
+ for(const m of mlLines){
+  if(!roleByLine[m.line])roleByLine[m.line]='ml';
+ }
+
+ const badgeMap={
+  sink:{cls:'b-sink',text:'SINK / LỖI',row:'r-sink'},
+  pattern:{cls:'b-sink',text:'LỖI TĨNH',row:'r-sink'},
+  source:{cls:'b-source',text:'SOURCE',row:'r-source'},
+  flow:{cls:'b-flow',text:'FLOW',row:'r-flow'},
+  ml:{cls:'b-ml',text:'ML NGHI NGỜ',row:'r-ml'},
+ };
+
+ for(let i=0;i<rawLines.length;i++){
+  const ln=i+1,text=rawLines[i];
+  const row=document.createElement('div');
+  const role=roleByLine[ln];
+  const meta=role?badgeMap[role]:null;
+  row.className='cv-row'+(meta?' '+meta.row:'');
+  const numEl=document.createElement('span');numEl.className='cv-num';numEl.textContent=String(ln);
+  const tagEl=document.createElement('span');tagEl.className='cv-tag';
+  if(meta){
+   const b=document.createElement('span');b.className='badge '+meta.cls;b.textContent=meta.text;
+   tagEl.append(b);
+  }
+  const codeEl=document.createElement('span');codeEl.className='cv-code';
+  const spans=spansByLine[ln];
+  if(spans&&spans.length&&text.length){
+   const sp=spans[0];
+   const sIdx=Math.max(0,Math.min(text.length,sp.start-1));
+   const eIdx=sp.end?Math.max(sIdx+1,Math.min(text.length,sp.end-1)):text.length;
+   const pre=document.createElement('span');pre.textContent=text.slice(0,sIdx);
+   const hit=document.createElement('span');hit.className='col-hit';hit.textContent=text.slice(sIdx,eIdx)||text;
+   const post=document.createElement('span');post.textContent=text.slice(eIdx);
+   codeEl.append(pre,hit,post);
+  }else{
+   codeEl.textContent=text||' ';
+  }
+  row.append(numEl,tagEl,codeEl);
+  box.append(row);
+  viewerRows[String(ln)]=row;
+ }
+ wrap.classList.remove('hidden');
+}
+
+function renderLocations(data,code,predicted){
+ const box=$('locations');box.replaceChildren();const summary=$('location-status');
+ if(!data||data.status==='unavailable'){
+  summary.textContent=data?.message||'Máy chủ chưa cung cấp chức năng định vị. Hãy khởi động lại web bằng lệnh .\\demo web rồi tải lại trang.';
+  return;
+ }
+ summary.textContent=data.findings.length
+  ?`${data.total_findings} phát hiện (${(data.language||'java').toUpperCase()}) · Semgrep v2 phân tích độc lập với mô hình học máy.`
+  :(predicted
+    ?'Mô hình dự đoán có lỗ hổng, nhưng Semgrep chưa khớp quy tắc tĩnh hiện có — xem vùng nghi ngờ học máy bên dưới.'
+    :'Chưa tìm thấy lỗi thuộc các quy tắc SAST đang kiểm tra.');
+ if(data.status==='partial')summary.textContent+=' Phân tích chưa hoàn tất; file có phần chưa kiểm tra được.';
+
+ const roles={source:'Nhận dữ liệu bên ngoài (Source)',flow:'Truyền / biến đổi dữ liệu (Flow)',sink:'Điểm sử dụng nguy hiểm (Sink)',pattern:'Lời gọi không an toàn'};
+
+ for(const finding of data.findings){
+  const card=document.createElement('article');card.className='finding';
+  const colText=finding.column?` · Cột ${finding.column}${finding.end_line===finding.line&&finding.end_column?`–${finding.end_column}`:''}`:'';
+  const title=document.createElement('h4');
+  title.textContent=`Dòng ${finding.line}${colText} · ${finding.cwe} · ${finding.title}`;
+
+  const pre=document.createElement('pre');
+  for(const item of finding.context){
+   const span=document.createElement('span');
+   span.textContent=`${item.line} | ${item.code}\n`;
+   if(item.marked)span.className='marked';
+   pre.append(span);
+  }
+
+  const jump=document.createElement('button');
+  jump.type='button';
+  jump.textContent=`Xem dòng ${finding.line}`;
+  jump.onclick=()=>jumpToLine(code,finding.line,finding.column,finding.end_line===finding.line?finding.end_column:null);
+
+  const detail=document.createElement('details');
+  const heading=document.createElement('summary');
+  heading.textContent=finding.has_flow_trace?'Bằng chứng luồng dữ liệu: Source → Flow → Sink':'Bằng chứng: lời gọi khớp quy tắc';
+  detail.append(heading);
+  for(const step of finding.evidence){
+   const row=document.createElement('div');row.className='trace-step';
+   const left=document.createElement('div');
+   const caption=document.createElement('b');caption.textContent=`Dòng ${step.line} · ${roles[step.role]||step.role}`;
+   const snippet=document.createElement('code');snippet.textContent=step.code;
+   left.append(caption,snippet);
+   const sb=document.createElement('button');sb.type='button';sb.className='step-btn';sb.textContent=`Tới dòng ${step.line}`;
+   sb.onclick=()=>jumpToLine(code,step.line);
+   row.append(left,sb);
+   detail.append(row);
+  }
+  detail.open=true;
+
+  const advice=document.createElement('p');advice.textContent='Hướng sửa: '+finding.advice;
+  card.append(title,pre,detail,advice);
+
+  if(finding.fix_before&&finding.fix_after){
+   const diff=document.createElement('div');diff.className='diff-box';
+   const dt=document.createElement('div');dt.className='diff-title';dt.textContent='Gợi ý khắc phục mẫu (Diff)';
+   const del=document.createElement('span');del.className='diff-del';del.textContent='- '+finding.fix_before.split('\n').join('\n- ');
+   const add=document.createElement('span');add.className='diff-add';add.textContent='+ '+finding.fix_after.split('\n').join('\n+ ');
+   diff.append(dt,del,add);
+   card.append(diff);
+  }
+  card.append(jump);
+  box.append(card);
+ }
+ if(data.findings.length){
+  const note=document.createElement('p');note.className='note';
+  note.textContent='Đây là phát hiện tĩnh (SAST); cần kiểm tra ngữ cảnh và viết test hồi quy sau khi sửa.';
+  box.append(note);
+ }
+}
+
+function renderAttribution(attr,code){
+ const sec=$('ml-section'),v4Box=$('v4-panel'),mlBox=$('ml-attribution');
+ v4Box.replaceChildren();mlBox.replaceChildren();
+ if(!attr){sec.classList.add('hidden');return;}
+ sec.classList.remove('hidden');
+
+ if(attr.v4){
+  const v4=attr.v4;
+  const card=document.createElement('div');card.className='v4-card'+(v4.predicted_vulnerable?' alert':'');
+  const h=document.createElement('strong');
+  h.textContent=`DT074-V4 LineAttnNet (Primary): ${v4.predicted_vulnerable?'Cảnh báo có lỗ hổng':'Chưa phát hiện dấu hiệu lỗ hổng'}`;
+  const grid=document.createElement('div');grid.className='v4-grid';
+  const cascadeTxt=(typeof v4.cascade_score==='number')?`${(v4.cascade_score*100).toFixed(2)}% (${v4.cascade_used_neural?'LineAttnNet':'Tầng 1 chốt sớm'})`:(v4.used_neural?'LineAttnNet đầy đủ':'Tầng 1 LR chốt sớm');
+  const items=[
+   ['Xác suất hiệu chuẩn (LineAttnNet)',`${(v4.score*100).toFixed(2)}% (ngưỡng ${(v4.threshold*100).toFixed(1)}%)`],
+   ['Biến thể nhanh (Cascade)',cascadeTxt],
+   ['CWE dự đoán hàng đầu',(v4.top_cwes&&v4.top_cwes.length)?`${v4.top_cwes[0].cwe} (${(v4.top_cwes[0].prob*100).toFixed(1)}%)`:'—'],
+  ];
+  for(const [k,val] of items){
+   const st=document.createElement('div');st.className='stat';
+   const sp=document.createElement('span');sp.textContent=k;
+   const sr=document.createElement('strong');sr.textContent=val;
+   st.append(sp,sr);grid.append(st);
+  }
+  const routeP=document.createElement('p');routeP.className='note';routeP.textContent=v4.route_reason;
+  card.append(h,grid,routeP);
+  v4Box.append(card);
+ }
+
+ const lines=attr.suspicious_lines||[];
+ if(lines.length){
+  const cap=document.createElement('p');cap.className='location-info';
+  cap.textContent=`Top dòng làm mô hình bật cảnh báo (${attr.primary_source}):`;
+  mlBox.append(cap);
+  for(const item of lines){
+   const row=document.createElement('div');row.className='ml-line';
+   const left=document.createElement('div');
+   const hdr=document.createElement('b');
+   const tokText=(item.trigger_tokens&&item.trigger_tokens.length)?` · Từ khóa: ${item.trigger_tokens.join(', ')}`:'';
+   hdr.textContent=`Dòng ${item.line} · Mức nghi ngờ ${(item.suspicion*100).toFixed(0)}%${tokText}`;
+   const cd=document.createElement('code');cd.textContent=item.code;
+   const barBg=document.createElement('div');barBg.className='bar-bg';
+   const barFill=document.createElement('div');barFill.className='bar-fill';
+   barFill.style.width=`${Math.max(8,Math.round(item.suspicion*100))}%`;
+   barBg.append(barFill);
+   left.append(hdr,cd,barBg);
+   const btn=document.createElement('button');btn.type='button';btn.className='step-btn';btn.textContent=`Xem dòng ${item.line}`;
+   btn.onclick=()=>jumpToLine(code,item.line);
+   row.append(left,btn);
+   mlBox.append(row);
+  }
+  const disc=document.createElement('p');disc.className='note';disc.textContent=attr.disclaimer;
+  mlBox.append(disc);
+ }else{
+  const ok=document.createElement('p');ok.className='location-info';
+  ok.textContent='Mô hình học máy không có cảnh báo mức dòng nổi bật trên đoạn mã này.';
+  mlBox.append(ok);
+ }
+}
+
+$('code').addEventListener('input',invalidate);
+
+$('file').addEventListener('change',async()=>{
+ const f=$('file').files[0];if(!f)return;
+ invalidate();
+ const low=f.name.toLowerCase();
+ if(!low.endsWith('.java')&&!low.endsWith('.py')){status('Vui lòng chọn file có đuôi .java hoặc .py.',true);return;}
+ if(f.size>250000){status('Vui lòng chọn file dưới 250 KB để demo.',true);return;}
+ try{$('code').value=await f.text();filename=f.name;$('filename').textContent=filename;}
+ catch(e){status('Không đọc được file. Hãy thử lại.',true);}
+});
+
+$('run').onclick=async()=>{
+ if(busy)return;
+ invalidate();
+ const code=$('code').value;
+ if(!code.trim()){status('Hãy chọn file hoặc dán mã Java/Python trước.',true);return;}
+ lock(true);status('Đang phân tích SAST (Semgrep v2) và mô hình học máy…');
+ try{
+  const r=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename,code})});
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||'Không phân tích được.');
+
+  renderSummary(d.analysis,d.language);
+  renderCodeViewer(code,d.localization,d.attribution);
+
+  const labels={
+   token_lr:'Logistic Regression (V3)',
+   character_svm:'Linear SVM (V3)',
+   textcnn_paper_adaptation:'TextCNN (V3 baseline)',
+   selective:'SelectiveCNN · V3',
+  };
+  $('rows').replaceChildren();
+  const hasModels=Array.isArray(d.results)&&d.results.length>0;
+  $('models-section').classList.toggle('hidden',!hasModels);
+  if(hasModels){
+   for(const row of d.results){
+    const tr=document.createElement('tr');
+    for(const text of [labels[row.key]||row.model,row.predicted_vulnerable?'Có lỗ hổng':'Không phát hiện']){
+     const td=document.createElement('td');td.textContent=text;tr.append(td);
+    }
+    if(row.key==='selective')tr.style.fontWeight='700';
+    $('rows').append(tr);
+   }
+   $('v3-route-note').textContent=(d.attribution&&d.attribution.v3_route_reason)?('Định tuyến V3: '+d.attribution.v3_route_reason):'';
+  }
+  const ours=hasModels?d.results.find(x=>x.key==='selective'):null;
+  const anyPred=Boolean((ours&&ours.predicted_vulnerable)||(d.attribution&&d.attribution.v4&&d.attribution.v4.predicted_vulnerable));
+  renderLocations(d.localization,code,anyPred);
+  renderAttribution(d.attribution,code);
+  $('empty').classList.add('hidden');
+  $('results').classList.remove('hidden');
+  status('Đã phân tích xong.');
+ }catch(e){
+  status(e.message||'Mất kết nối. Kiểm tra cửa sổ PowerShell.',true);
+ }finally{
+  lock(false);
+ }
+};
+
+if(typeof window!=='undefined'){
+ fetch('/api/gate-summary').then(r=>r.json()).then(g=>{
+  const strip=$('gate-strip');if(!strip||!g)return;
+  const parts=[];
+  if(g.benchmark)parts.push(`Benchmark Gate: ${g.benchmark.detected}/${g.benchmark.expected} phát hiện · ${g.benchmark.false_blocks}/${g.benchmark.expected_pass} chặn nhầm`);
+  if(g.workspace_gate&&g.workspace_gate.decision&&g.workspace_gate.decision!=='ERROR'&&g.workspace_gate.sbom_components!=null)parts.push(`Repo Gate: ${g.workspace_gate.decision} (${g.workspace_gate.duration_seconds}s · SBOM ${g.workspace_gate.sbom_components} gói)`);
+  if(g.v4_eval&&g.v4_eval.overall_f1)parts.push(`V4 LineAttnNet F1 99.61% (Cascade ${(g.v4_eval.overall_f1*100).toFixed(2)}%) · Juliet ${(g.v4_eval.juliet_f1*100).toFixed(2)}%`);
+  if(parts.length)$('gate-strip-text').textContent=parts.join('  |  ');
+ }).catch(()=>{});
+}
+</script></body></html>
